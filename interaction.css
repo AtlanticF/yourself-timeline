@@ -1,0 +1,423 @@
+#expedition[data-phase="question"] #expedition-space {
+  inset: 0;
+  cursor: ew-resize;
+  touch-action: none !important;
+}
+#expedition #question-panel {
+  bottom: 7vh;
+  max-width: 790px;
+  width: 94%;
+}
+#expedition #voyage-answers {
+  min-height: 0;
+  margin: 1.3vh auto 0;
+}
+#expedition #voyage-question {
+  line-height: 1.38;
+}
+#expedition #voyage-question-sub {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 1.1vh;
+}
+#question-panel .voyage-eyebrow {
+  margin-bottom: 1.65vh;
+}
+#question-panel .readout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+.readout i {
+  color: #ffe1bb6b;
+  font-style: normal;
+}
+.readout label {
+  color: #e4dbd0;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  pointer-events: auto;
+}
+.readout label.dial-active {
+  color: #ffdfa9;
+}
+.readout input {
+  max-width: 88px;
+  width: 1.67em;
+  height: 1.28em;
+  cursor: text;
+  text-align: center;
+  padding: 0;
+  color: inherit;
+  border: 0;
+  background: none;
+  font: 400 clamp(32px, 5.4vh, 54px) var(--serif);
+  appearance: textfield;
+}
+.readout #answer-hours {
+  width: 2.5em;
+  max-width: 130px;
+}
+.readout input::-webkit-inner-spin-button,
+.readout input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.readout input:focus-visible {
+  outline: 1px solid #eddac680;
+  outline-offset: 0;
+}
+#question-panel .instrument {
+  width: min(100%, 510px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+#time-dial {
+  width: 100%;
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+}
+#time-dial canvas {
+  display: block;
+  width: 100%;
+  height: clamp(38px, 6vh, 61px);
+}
+.instrument button {
+  background: none;
+  font: 300 21px var(--serif);
+  color: #fff3dd;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.instrument button:disabled {
+  opacity: 0.35;
+}
+#expedition #answer-hint {
+  display: block;
+  color: #e6dbca;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  line-height: 1.7;
+  margin: 0;
+}
+#answer-hint.guiding {
+  animation: guide 2.8s ease-in-out infinite;
+}
+@keyframes guide {
+  50% {
+    color: var(--voyage-color);
+    transform: translateX(4px);
+  }
+}
+#expedition .release {
+  margin: 1.4vh auto 0;
+  font: 400 17px var(--serif);
+  letter-spacing: 0.24em;
+  min-height: 47px;
+  padding: 0 22px;
+  position: relative;
+  color: #ffdfaf;
+  background: radial-gradient(ellipse, #f6c88015, transparent 70%);
+}
+.release:after {
+  content: "";
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--voyage-color),
+    transparent
+  );
+  transform: scaleX(0.65);
+  transition: transform 0.5s;
+}
+.release b {
+  display: inline-block;
+  margin-left: 16px;
+  transition: transform 0.45s;
+  font-weight: 400;
+}
+.release:hover b {
+  transform: translateX(9px);
+}
+.release:hover:after {
+  transform: scaleX(1);
+}
+#question-panel .question-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  display: block;
+  margin: 0;
+}
+#question-panel #voyage-back {
+  color: #ddd7d0;
+  font-size: 12px;
+}
+#question-panel #voyage-validation:empty {
+  display: none;
+}
+#question-panel #voyage-validation {
+  color: #ffddab;
+  font-size: 13px;
+}
+@media (max-width: 690px) {
+  #question-panel .question-bottom {
+    position: static;
+    margin: auto;
+    min-height: 0;
+  }
+  #expedition #voyage-question-sub {
+    font-size: 12px;
+    max-width: 320px;
+  }
+  #expedition #answer-hint {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  #question-panel .readout {
+    gap: 4px;
+  }
+  .readout label {
+    font-size: 12px;
+    gap: 1px;
+  }
+  .readout input {
+    font-size: 33px;
+  }
+  #expedition #question-panel {
+    bottom: 6vh;
+  }
+  #expedition .release {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+}
+@media (max-height: 710px) {
+  #expedition #voyage-question-sub,
+  #expedition #question-panel .voyage-eyebrow {
+    display: none;
+  }
+  #expedition #voyage-question {
+    font-size: 22px;
+  }
+  #expedition #question-panel {
+    bottom: 6vh;
+  }
+  #expedition .release {
+    margin: 0;
+    min-height: 38px;
+  }
+}
+@media (max-height: 480px) {
+  #expedition #voyage-answers {
+    margin: 0;
+  }
+  #expedition .expedition-footer {
+    display: none;
+  }
+  #expedition #question-panel {
+    bottom: 2vh;
+  }
+  #expedition #voyage-question {
+    font-size: 18px;
+  }
+  #question-panel .question-bottom {
+    position: fixed;
+  }
+  #expedition #answer-hint {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #answer-hint.guiding {
+    animation: none;
+  }
+}
+#week-focus {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  top: max(72px, 9vh);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+  padding: 4px 16px 4px 21px;
+  border-radius: 32px;
+  border: 1px solid #ccdbeb28;
+  background: #05101ac2;
+  backdrop-filter: blur(15px);
+  font-size: 12px;
+  box-shadow: 0 12px 45px #0003;
+}
+#week-focus[hidden],
+body:not(.result-mode) #week-focus,
+body:not(.closing) .film-gesture,
+.closing:not(.universe-ready) .film-gesture {
+  display: none;
+}
+#week-focus button {
+  background: transparent;
+  color: #f4c68e;
+  font-size: 12px;
+  min-height: 39px;
+}
+#week-focus button:hover {
+  color: white;
+}
+#week-name:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 12px var(--tint);
+  vertical-align: middle;
+  margin-right: 10px;
+}
+.film-gesture {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2.1vh;
+  z-index: 4;
+  pointer-events: none;
+  font-size: 11px;
+  color: #c8c1b6;
+  letter-spacing: 0.11em;
+  white-space: nowrap;
+}
+#scene-tooltip {
+  font-size: 13px;
+  z-index: 24;
+  border-radius: 9px;
+  border: 1px solid #dcb17d4d;
+  box-shadow: 0 0 44px #c09d7133;
+}
+#scene-tooltip small {
+  font-size: 10px;
+  color: #bdc8ce;
+}
+.closing #result-hitarea,
+.immersive #immersive-hitarea {
+  touch-action: none !important;
+}
+.map-toggle button,
+.scene-tag .tag-name,
+.map-legend .legend-button,
+.map-detail {
+  font-size: 12px;
+}
+.scene-tag .tag-number,
+.map-axis,
+.map-legend .legend-button strong {
+  font-size: 10px;
+}
+.scene-tag {
+  background: radial-gradient(ellipse, #02040aae, transparent 83%);
+  text-shadow: 0 2px 6px #000;
+}
+@media (max-width: 700px) {
+  #week-focus {
+    gap: 9px;
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+  .film-gesture {
+    font-size: 10px;
+    bottom: 1vh;
+    letter-spacing: 0;
+  }
+  .map-legend .legend-button {
+    font-size: 10px;
+  }
+}
+@media (max-height: 680px) {
+  .film-gesture {
+    display: none;
+  }
+}
+#prologue-dissolve {
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+#result-title:focus {
+  outline: none;
+}
+#result-hitarea:focus:not(:focus-visible) {
+  outline: none;
+}
+.result-mode .scene-tag {
+  background: radial-gradient(
+    ellipse,
+    #040712dd 10%,
+    #03070e8c 48%,
+    transparent 72%
+  );
+  color: #ffeccd;
+}
+.result-mode .scene-tag .tag-number {
+  color: #c2c8d0;
+}
+.result-mode .scene-tag:not(:focus-visible) {
+  pointer-events: none;
+}
+.result-mode:not(.closing) .footer {
+  padding-bottom: 105px !important;
+}
+@media (max-width: 760px) {
+  #expedition #voyage-question-sub {
+    text-wrap: pretty;
+  }
+  .map-axis {
+    font-size: 9px;
+  }
+}
+#launch-cue {
+  position: fixed;
+  left: 50%;
+  top: 29%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  font: 14px var(--serif);
+  color: #fff6dc;
+  background: radial-gradient(circle, #0b1223de, #12192b5c);
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.08em;
+}
+#launch-cue:before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(#f9d7a3 var(--progress), #fff2 0);
+  mask: radial-gradient(closest-side, transparent 97%, black 98%);
+}
+#launch-cue[hidden] {
+  display: none;
+}
+#expedition.lifting #question-panel {
+  visibility: hidden;
+}

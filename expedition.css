@@ -1,0 +1,1037 @@
+/* A question is a place to arrive at. An answer is a departure, not a form submission. */
+:root {
+  --voyage-color: #e6b582;
+}
+body:not(.result-mode) .life-strip,
+body:not(.result-mode) .journey {
+  display: none;
+}
+body:not(.result-mode) .footer-right > span {
+  display: none;
+}
+body:not(.result-mode) .hero {
+  min-height: calc(100svh - 170px);
+}
+body:not(.result-mode) .hero-copy {
+  padding-top: 40px;
+  padding-bottom: 65px;
+}
+body:not(.result-mode) .hero h1 {
+  font-size: clamp(42px, 4.5vw, 72px);
+}
+body:not(.result-mode) .footer {
+  padding: 8px 0 25px;
+  position: absolute;
+  bottom: 0;
+  left: 64px;
+  right: 64px;
+}
+body:not(.result-mode) .cosmos {
+  top: 5%;
+  bottom: 9%;
+}
+body:not(.result-mode) .space-controls {
+  bottom: 24px;
+}
+body:not(.result-mode) .render-status small {
+  font-size: 6px;
+}
+.hero-footnote {
+  opacity: 0.8;
+}
+.intro-description {
+  line-height: 2.25;
+}
+.hero-actions {
+  margin-top: 32px;
+}
+.hero-index {
+  font-size: 8px;
+}
+.header-nav #journey-link {
+  display: none;
+}
+.footer-quote {
+  font-size: 9px;
+}
+body:not(.result-mode) .footer-right {
+  display: none;
+}
+#expedition {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  color: #eee8de;
+  font-family: var(--sans);
+}
+.expedition-active {
+  overflow: hidden;
+}
+.expedition-active > .shell,
+.expedition-active > .space-controls {
+  visibility: hidden;
+  pointer-events: none;
+}
+.expedition-active .scene-labels {
+  visibility: hidden;
+}
+.expedition-active .scene-scrim {
+  background: linear-gradient(0deg, #03060be8, transparent 70%);
+  opacity: 0.9;
+}
+.expedition-active .grain {
+  opacity: 0.018;
+}
+#expedition-space {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30px;
+  bottom: 35%;
+  cursor: grab;
+  touch-action: pan-y !important;
+  outline-offset: -25px;
+}
+.expedition-header {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  top: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+  pointer-events: none;
+}
+.expedition-header button,
+.expedition-header a {
+  pointer-events: auto;
+}
+.expedition-logo {
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 0.2em;
+  color: #e5d2b7;
+}
+.expedition-logo span {
+  display: block;
+  font: 6px var(--sans);
+  letter-spacing: 0.25em;
+  margin-top: 9px;
+  color: #a3a6af;
+}
+.voyage-coordinates {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  color: #adaab0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.voyage-coordinates i {
+  width: 4px;
+  height: 4px;
+  background: var(--voyage-color);
+  border-radius: 50%;
+  box-shadow: 0 0 16px var(--voyage-color);
+}
+.expedition-tools {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.expedition-tools button {
+  background: none;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #aaa6ad;
+  padding: 10px 0;
+  min-height: 36px;
+}
+.expedition-tools button:hover {
+  color: #edcfaa;
+}
+#voyage-exit {
+  border-left: 1px solid #c5b99a33;
+  padding-left: 24px;
+  color: #d2bda2;
+}
+#voyage-exit span {
+  margin-left: 11px;
+}
+.question-scene-label {
+  position: absolute;
+  top: 110px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.question-scene-label span {
+  font-size: 7px;
+  letter-spacing: 0.35em;
+  color: #b99d80;
+}
+.question-scene-label p {
+  font-family: var(--serif);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  color: #c0b9b6;
+  margin-top: 14px;
+}
+
+#question-panel {
+  position: absolute;
+  bottom: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 60px));
+  text-align: center;
+  z-index: 3;
+  animation: question-arrive 0.9s ease both;
+  pointer-events: none;
+}
+#question-panel input,
+#question-panel button {
+  pointer-events: auto;
+}
+.voyage-eyebrow {
+  color: var(--voyage-color);
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+#voyage-question {
+  font-family: var(--serif);
+  font-size: clamp(25px, 2.6vw, 36px);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1.65;
+  outline: none;
+  text-shadow: 0 2px 25px #000;
+}
+#voyage-question-sub {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #a9a4ad;
+  line-height: 1.9;
+  margin: 13px auto 0;
+  max-width: 610px;
+}
+#voyage-answers {
+  margin: 26px auto 0;
+  min-height: 88px;
+  max-width: 620px;
+}
+.question-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 13px auto 0;
+  max-width: 610px;
+  gap: 20px;
+  min-height: 31px;
+}
+.question-bottom button {
+  color: #aaa0a5;
+  background: none;
+  font-size: 8px;
+  padding: 10px 0;
+  min-height: 34px;
+  white-space: nowrap;
+}
+.question-bottom button:hover {
+  color: #e0b98f;
+}
+#answer-hint {
+  font-size: 8px;
+  color: #a59ca3;
+  letter-spacing: 0.04em;
+  flex: 1;
+}
+#voyage-validation {
+  font-size: 10px;
+  line-height: 1.8;
+  color: #d6b99a;
+  min-height: 17px;
+  margin-top: 8px;
+}
+.expedition-footer {
+  position: absolute;
+  bottom: 27px;
+  left: 42px;
+  right: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7px;
+  letter-spacing: 0.11em;
+  color: #b1a5ae;
+  z-index: 4;
+}
+.expedition-footer > span {
+  width: 33%;
+  line-height: 1.8;
+}
+.expedition-footer > span:last-child {
+  text-align: right;
+}
+.expedition-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.expedition-footer i {
+  width: 26px;
+  height: 1px;
+  background: #a99f9f4d;
+  transition:
+    background 1s,
+    box-shadow 1s;
+}
+.expedition-footer i.visited {
+  background: #c8a985;
+}
+.expedition-footer i.current {
+  background: var(--voyage-color);
+  box-shadow: 0 0 12px #dec08b88;
+}
+#flight-panel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  text-align: center;
+}
+.flight-route {
+  position: absolute;
+  top: 132px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #cfbfbd;
+  white-space: nowrap;
+}
+.flight-route i {
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(90deg, #b3a19822, #e2be9488);
+}
+.flight-route i:after {
+  content: "›";
+  position: absolute;
+  top: -4px;
+  color: #ddba96;
+}
+.flight-year {
+  position: absolute;
+  top: 39%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.flight-year > span {
+  font-family: var(--sans);
+  font-size: clamp(88px, 11vw, 168px);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: #eee1d0;
+  text-shadow: 0 0 65px #d4aa7c45;
+  font-variant-numeric: tabular-nums;
+}
+.flight-year small {
+  font-size: 7px;
+  color: #c2b2ae;
+  letter-spacing: 0.25em;
+  white-space: nowrap;
+  margin-top: 19px;
+}
+#flight-narration {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 54%;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 300;
+  color: #d9c9c1;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 20px #000;
+}
+.flight-metrics {
+  position: absolute;
+  left: 50%;
+  bottom: 128px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  min-width: 440px;
+  justify-content: center;
+  text-align: left;
+}
+.flight-metrics > div {
+  min-width: 145px;
+}
+.flight-metrics > div > span {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  display: block;
+  color: #c4b7b5;
+  margin-bottom: 12px;
+}
+.flight-metrics output {
+  font-size: 39px;
+  color: #e4c09a;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+.flight-metrics small {
+  font-size: 10px;
+  margin-left: 10px;
+  color: #b6aaaf;
+}
+.metric-divider {
+  height: 55px;
+  width: 1px;
+  background: #c3b09c44;
+}
+.flight-progress {
+  position: absolute;
+  bottom: 104px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 370px;
+  height: 1px;
+  background: #c1b7b42b;
+}
+.flight-progress > span {
+  display: block;
+  background: var(--voyage-color);
+  height: 1px;
+  width: 0;
+  position: relative;
+}
+.flight-progress > span:after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #efd2ac;
+  box-shadow: 0 0 12px #efd2ac;
+}
+#skip-flight {
+  position: absolute;
+  right: 42px;
+  bottom: 65px;
+  background: #080b1244;
+  border: 1px solid #ada0a02e;
+  border-radius: 2px;
+  color: #bca9a6;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  padding: 12px 14px;
+  pointer-events: auto;
+}
+#skip-flight span {
+  margin-left: 17px;
+}
+.voyage-in-flight .scene-scrim {
+  background: linear-gradient(
+    0deg,
+    #03050dd9,
+    transparent 42%,
+    #03050d22 75%,
+    #03050daa
+  );
+  opacity: 1;
+}
+#expedition[data-phase="departure"] #flight-panel {
+  opacity: 0;
+  animation: flight-appear 1s 0.35s both;
+}
+#expedition[data-phase="flight"] #flight-panel {
+  animation: flight-appear 0.5s both;
+}
+#expedition[data-phase="flight"] .question-scene-label,
+#expedition[data-phase="departure"] .question-scene-label,
+#expedition[data-phase="arrival"] .question-scene-label {
+  opacity: 0;
+}
+#expedition[data-phase="departure"] #expedition-space,
+#expedition[data-phase="flight"] #expedition-space {
+  pointer-events: none;
+}
+#expedition[data-phase="flight"] .expedition-header,
+#expedition[data-phase="departure"] .expedition-header {
+  opacity: 0.7;
+}
+#arrival-panel {
+  position: absolute;
+  bottom: 115px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: min(720px, calc(100% - 50px));
+  z-index: 3;
+  animation: question-arrive 1s ease both;
+}
+#arrival-panel > .voyage-eyebrow {
+  font-size: 7px;
+  margin-bottom: 18px;
+}
+.arrival-number {
+  font-size: 58px;
+  font-weight: 400;
+  color: var(--voyage-color);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.arrival-number small {
+  font-size: 15px;
+  margin-left: 12px;
+  letter-spacing: 0.1em;
+  font-family: var(--serif);
+  color: #e0ccbb;
+}
+#arrival-title {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 300;
+  letter-spacing: 0.07em;
+  color: #eee0d2;
+  margin-top: 16px;
+  line-height: 1.6;
+  outline: none;
+}
+#arrival-description {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  color: #c6b7b7;
+  line-height: 2;
+  margin: 15px auto 0;
+  max-width: 540px;
+}
+.arrival-allocation {
+  display: flex;
+  gap: 3px;
+  height: 2px;
+  width: 360px;
+  max-width: 80%;
+  margin: 24px auto 0;
+  opacity: 0.85;
+}
+.arrival-allocation > span {
+  height: 100%;
+  border-radius: 1px;
+}
+#continue-voyage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: none;
+  border: 1px solid #bb9b7980;
+  border-radius: 2px;
+  padding: 13px 22px;
+  color: #e6c3a2;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-top: 25px;
+}
+#continue-voyage:hover {
+  background: #b28e6a18;
+}
+.arrival-autoplay {
+  display: block;
+  margin-top: 15px;
+  font-size: 8px;
+  color: #b2a4ae;
+  letter-spacing: 0.04em;
+}
+@keyframes question-arrive {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+}
+@keyframes flight-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (min-height: 950px) and (min-width: 761px) {
+  #question-panel {
+    bottom: 100px;
+  }
+  #expedition-space {
+    bottom: 32%;
+  }
+  #arrival-panel {
+    bottom: 145px;
+  }
+}
+@media (max-width: 1100px) {
+  .expedition-tools {
+    gap: 19px;
+  }
+  .voyage-coordinates {
+    font-size: 7px;
+  }
+  #voyage-question {
+    font-size: 29px;
+  }
+}
+@media (max-width: 760px) {
+  body:not(.result-mode) .hero {
+    min-height: calc(100svh - 155px);
+    padding-bottom: 30px;
+  }
+  body:not(.result-mode) .hero-copy {
+    padding: 33px 0 0;
+  }
+  body:not(.result-mode) .hero h1 {
+    font-size: 40px;
+  }
+  body:not(.result-mode) .cosmos {
+    height: 320px;
+    margin-top: 5px;
+    flex: 1;
+    min-height: 300px;
+    top: auto;
+    bottom: auto;
+  }
+  body:not(.result-mode) .footer {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 12px 0 100px;
+  }
+  body:not(.result-mode) .footer-quote {
+    font-size: 9px;
+  }
+  body:not(.result-mode) .space-controls {
+    bottom: 14px;
+  }
+  .intro-description {
+    font-size: 11px;
+  }
+  .hero-actions {
+    margin-top: 24px;
+  }
+  .duration {
+    font-size: 7px;
+  }
+  .header {
+    height: 76px;
+  }
+  .expedition-header {
+    left: 22px;
+    right: 22px;
+    top: 20px;
+    align-items: flex-start;
+  }
+  .expedition-logo {
+    font-size: 19px;
+  }
+  .expedition-logo span {
+    font-size: 5px;
+    letter-spacing: 0.17em;
+    margin-top: 9px;
+  }
+  .voyage-coordinates {
+    top: 62px;
+    left: 50%;
+    width: 80%;
+    justify-content: center;
+    font-size: 7px;
+    white-space: nowrap;
+  }
+  .expedition-tools {
+    gap: 16px;
+  }
+  .expedition-tools button {
+    font-size: 8px;
+    min-height: 32px;
+    padding: 7px 0;
+  }
+  #voyage-exit {
+    padding-left: 13px;
+  }
+  #voyage-exit span {
+    margin-left: 6px;
+  }
+  #voyage-sound {
+    font-size: 0;
+    width: 17px;
+    position: relative;
+  }
+  #voyage-sound:after {
+    content: "♫";
+    font-size: 14px;
+    color: #c9b299;
+  }
+  #voyage-sound[aria-pressed="true"]:after {
+    color: #f2d2a8;
+  }
+  .question-scene-label {
+    top: 116px;
+  }
+  .question-scene-label span {
+    font-size: 6px;
+    letter-spacing: 0.2em;
+  }
+  .question-scene-label p {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    margin-top: 10px;
+  }
+  #expedition-space {
+    top: 35px;
+    bottom: 42%;
+  }
+  #question-panel {
+    bottom: 69px;
+    width: calc(100% - 40px);
+  }
+  .voyage-eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.2em;
+    margin-bottom: 13px;
+  }
+  #voyage-question {
+    font-size: 23px;
+    line-height: 1.6;
+    letter-spacing: 0.025em;
+    max-width: 340px;
+    margin: auto;
+  }
+  #voyage-question-sub {
+    font-size: 10px;
+    line-height: 1.9;
+    margin-top: 10px;
+    letter-spacing: 0.025em;
+    max-width: 345px;
+  }
+  #voyage-answers {
+    margin-top: 20px;
+    min-height: 80px;
+  }
+  .question-bottom {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    justify-content: center;
+    row-gap: 0;
+  }
+  .question-bottom button {
+    font-size: 7px;
+    min-height: 28px;
+    padding: 7px 0;
+  }
+  #answer-hint {
+    order: 3;
+    flex: 0 0 100%;
+    font-size: 7px;
+    line-height: 1.8;
+    color: #b3a7af;
+  }
+  #voyage-validation {
+    font-size: 9px;
+    margin-top: 7px;
+    min-height: 14px;
+    line-height: 1.6;
+  }
+  .expedition-footer {
+    left: 21px;
+    right: 21px;
+    bottom: 20px;
+    font-size: 6px;
+    letter-spacing: 0.02em;
+    gap: 8px;
+  }
+  .expedition-footer > span {
+    width: 27%;
+    font-size: 6px;
+  }
+  .expedition-footer > div {
+    gap: 5px;
+  }
+  .expedition-footer i {
+    width: 16px;
+  }
+  .expedition-footer > span:last-child {
+    width: 23%;
+  }
+  .flight-route {
+    top: 130px;
+    font-size: 8px;
+    gap: 13px;
+    max-width: 90%;
+  }
+  .flight-route i {
+    width: 36px;
+  }
+  .flight-year {
+    top: 37%;
+  }
+  .flight-year > span {
+    font-size: 82px;
+    letter-spacing: 0.04em;
+  }
+  .flight-year small {
+    font-size: 6px;
+    letter-spacing: 0.12em;
+    margin-top: 14px;
+  }
+  #flight-narration {
+    top: 50%;
+    left: 8%;
+    right: 8%;
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 0.05em;
+  }
+  .flight-metrics {
+    bottom: 145px;
+    gap: 26px;
+    min-width: 290px;
+  }
+  .flight-metrics > div {
+    min-width: 110px;
+  }
+  .flight-metrics > div > span {
+    font-size: 7px;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+  .flight-metrics output {
+    font-size: 31px;
+  }
+  .flight-metrics small {
+    font-size: 8px;
+    margin-left: 7px;
+  }
+  .metric-divider {
+    height: 46px;
+  }
+  .flight-progress {
+    width: 270px;
+    bottom: 123px;
+  }
+  #skip-flight {
+    right: 21px;
+    bottom: 66px;
+    font-size: 7px;
+    padding: 10px 12px;
+  }
+  #skip-flight span {
+    margin-left: 12px;
+  }
+  #arrival-panel {
+    bottom: 110px;
+    width: calc(100% - 44px);
+  }
+  #arrival-panel > .voyage-eyebrow {
+    font-size: 6px;
+    letter-spacing: 0.1em;
+    margin-bottom: 15px;
+  }
+  .arrival-number {
+    font-size: 49px;
+  }
+  .arrival-number small {
+    font-size: 12px;
+    margin-left: 10px;
+  }
+  #arrival-title {
+    font-size: 21px;
+    letter-spacing: 0.03em;
+    margin-top: 13px;
+  }
+  #arrival-description {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    max-width: 320px;
+    line-height: 1.95;
+    margin-top: 12px;
+  }
+  .arrival-allocation {
+    margin-top: 20px;
+    width: 270px;
+  }
+  #continue-voyage {
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    padding: 12px 18px;
+    margin-top: 22px;
+    gap: 25px;
+  }
+  .arrival-autoplay {
+    font-size: 7px;
+    margin: 13px auto 0;
+    max-width: 300px;
+    line-height: 1.8;
+  }
+}
+@media (max-height: 730px) {
+  .question-scene-label {
+    display: none;
+  }
+  #question-panel {
+    bottom: 58px;
+  }
+  #voyage-question {
+    font-size: 21px;
+  }
+  #voyage-question-sub {
+    font-size: 9px;
+    margin-top: 7px;
+  }
+  #voyage-answers {
+    margin-top: 14px;
+  }
+  .voyage-eyebrow {
+    margin-bottom: 9px;
+  }
+  #arrival-panel {
+    bottom: 83px;
+  }
+  .arrival-number {
+    font-size: 42px;
+  }
+  #arrival-title {
+    font-size: 20px;
+  }
+  #arrival-description {
+    font-size: 9px;
+  }
+  .flight-year {
+    top: 35%;
+  }
+  .flight-metrics {
+    bottom: 125px;
+  }
+  .flight-progress {
+    bottom: 108px;
+  }
+  .flight-route {
+    top: 107px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #question-panel,
+  #arrival-panel,
+  #flight-panel {
+    animation: none !important;
+  }
+}
+/* Flight telemetry stays beside the vanishing point, never in front of it. */
+@media (min-width: 761px) {
+  .flight-year {
+    left: 7%;
+    top: 37%;
+    transform: translateY(-50%);
+    align-items: flex-start;
+  }
+  .flight-year > span {
+    font-size: clamp(88px, 8vw, 125px);
+  }
+  .flight-year small {
+    font-size: 6px;
+    letter-spacing: 0.18em;
+  }
+  #flight-narration {
+    left: 7%;
+    right: auto;
+    top: 52%;
+    max-width: 380px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 2;
+  }
+  .flight-metrics {
+    left: 7%;
+    transform: none;
+    gap: 35px;
+    min-width: 360px;
+    justify-content: flex-start;
+  }
+  .flight-progress {
+    left: 7%;
+    transform: none;
+  }
+  .voyage-in-flight .scene-scrim {
+    background:
+      linear-gradient(90deg, #03060ca8, transparent 55%),
+      linear-gradient(0deg, #03050dd9, transparent 45%, #03050d55 100%);
+  }
+}
+.expedition-active .scene-scrim {
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .flight-year {
+    top: 25%;
+    left: 23px;
+    transform: none;
+    align-items: flex-start;
+  }
+  .flight-year > span {
+    font-size: 65px;
+  }
+  .flight-year small {
+    font-size: 5px;
+    letter-spacing: 0.12em;
+    margin-top: 9px;
+  }
+  #flight-narration {
+    top: 56%;
+    font-size: 11px;
+  }
+  .voyage-in-flight .scene-scrim {
+    background: linear-gradient(
+      0deg,
+      #03050df0,
+      transparent 48%,
+      #03050d33 75%,
+      #03050d99
+    );
+  }
+}
+.result-mode .life-strip,
+.result-mode .journey {
+  display: none;
+}
+.result-mode .hero {
+  min-height: calc(100svh - 160px);
+}

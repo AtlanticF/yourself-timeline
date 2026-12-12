@@ -1,0 +1,978 @@
+/* One frame, no chrome or scrolling. The first interaction is the play cue. */
+.opening {
+  overflow: hidden;
+  background: #05080e;
+}
+.opening
+  :is(
+    .scene-scrim,
+    .loading-universe,
+    .scene-labels,
+    .space-controls,
+    .transition-caption,
+    #scene-fallback
+  ),
+.opening .shell :is(.header, .footer, .cosmos, .journey, .life-strip) {
+  display: none !important;
+}
+.opening .shell,
+.opening #main,
+.opening #main .hero {
+  display: contents;
+}
+.opening .universe-stage canvas {
+  transition: opacity 0.65s;
+}
+#about-dialog a {
+  color: #efcea8;
+}
+#intro-copy {
+  --edge: clamp(22px, 3.7vw, 90px);
+  --top: clamp(18px, 3.7vh, 64px);
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  color: #fff9ed;
+  pointer-events: none;
+  font: 400 12px var(--sans);
+  text-shadow: 0 1px 9px #0006;
+  user-select: none;
+}
+#intro-copy button {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: none;
+  padding: 0;
+  color: inherit;
+  transition:
+    color 0.4s,
+    opacity 0.4s;
+}
+#intro-copy button[hidden] {
+  display: none;
+}
+#intro-copy button:hover {
+  color: #ffdbac;
+}
+#intro-copy svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.film-mark,
+.film-tools,
+.film-bottom,
+.earth-time {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.film-mark,
+.film-tools {
+  top: calc(var(--top) + env(safe-area-inset-top));
+  height: 44px;
+}
+.film-mark,
+.earth-time {
+  left: var(--edge);
+}
+.film-tools,
+.film-bottom {
+  right: var(--edge);
+}
+.film-mark {
+  font: 500 20px var(--serif);
+  letter-spacing: 0.19em;
+  gap: 11px;
+}
+#intro-copy .film-mark svg {
+  width: 39px;
+  stroke-width: 1.2;
+}
+.film-mark span {
+  font: 400 10px var(--sans);
+  letter-spacing: 0.36em;
+  color: #e0e1e4;
+}
+.film-tools {
+  gap: 26px;
+}
+.film-tools button {
+  gap: 12px;
+  letter-spacing: 0.16em;
+}
+#film-audio svg {
+  width: 27px;
+}
+#film-audio[aria-pressed="true"] svg {
+  color: #f5cb91;
+  animation: waveform 1.3s ease-in-out alternate infinite;
+}
+@keyframes waveform {
+  to {
+    transform: scaleY(0.42);
+  }
+}
+#film-full svg {
+  width: 23px;
+}
+#intro-copy .title-sequence {
+  text-align: center;
+  position: absolute;
+  top: 48%;
+  left: 28%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+#intro-copy h1 {
+  font: 400 clamp(46px, min(6.05vw, 11vh), 148px)/1.26 var(--serif);
+  letter-spacing: 0.235em;
+  padding-left: 0.235em;
+  margin: 0;
+  color: #fffaf1;
+  text-shadow:
+    0 0 45px #b2d9ff30,
+    0 2px 18px #02071160;
+}
+.title-sequence p {
+  font: 400 clamp(10px, 0.91vw, 21px)/1.3 var(--sans);
+  letter-spacing: 0.51em;
+  padding-left: 0.51em;
+  color: #ebdfcc;
+  margin: clamp(13px, 2.5vh, 32px) 0 0;
+}
+#intro-copy #start-btn {
+  gap: 22px;
+  position: relative;
+  margin-top: clamp(34px, 6.8vh, 110px);
+  font: 400 clamp(15px, 1.1vw, 24px) var(--serif);
+  letter-spacing: 0.26em;
+  padding: 7px 10px;
+}
+.play-symbol {
+  width: clamp(55px, 4.5vw, 91px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #fffc;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #d5eaff0b;
+  box-shadow: 0 0 24px #9dd8ff12;
+  transition:
+    transform 0.5s,
+    background 0.5s;
+}
+#intro-copy .play-symbol svg {
+  width: 31%;
+  fill: currentColor;
+  stroke: none;
+}
+.play-symbol:before,
+.play-symbol:after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid #eff8ff3b;
+}
+.play-symbol:after {
+  border-color: transparent;
+  border-top-color: #fff4d7b0;
+  animation: film-orbit 9s linear infinite;
+}
+@keyframes film-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#start-btn:hover .play-symbol {
+  transform: scale(1.09);
+  background: #ffe3c224;
+}
+.earth-time,
+.film-bottom {
+  bottom: calc(var(--top) + env(safe-area-inset-bottom));
+  height: 44px;
+  color: #e1e6ec;
+}
+.earth-time {
+  letter-spacing: 0.16em;
+  gap: 14px;
+  font-size: 11px;
+}
+.live-light {
+  display: inline-block;
+  background: #ffd099;
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  box-shadow: 0 0 9px #ffbd5a;
+}
+.earth-time time {
+  font:
+    400 14px/1.2 ui-monospace,
+    monospace;
+  letter-spacing: 0.15em;
+}
+.film-bottom {
+  gap: 18px;
+}
+.film-bottom button {
+  width: 28px;
+}
+.film-bottom svg {
+  width: 21px;
+}
+#intro-copy #film-pause svg {
+  width: 16px;
+  stroke-width: 2.25;
+}
+#intro-copy:has(#film-pause[aria-pressed="true"]) *:after {
+  animation-play-state: paused;
+}
+@media (max-aspect-ratio: 1/1) {
+  #intro-copy .title-sequence {
+    left: 50%;
+    top: 27%;
+  }
+  #intro-copy h1 {
+    font-size: min(12.6vw, 8.8vh);
+  }
+  .title-sequence p {
+    font-size: min(2.4vw, 1.7vh);
+    letter-spacing: 0.39em;
+    margin-top: 14px;
+  }
+  #intro-copy #start-btn {
+    margin-top: clamp(17px, 3.5vh, 42px);
+    font-size: 14px;
+    gap: 17px;
+  }
+  .play-symbol {
+    width: 47px;
+  }
+  .film-mark {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .film-mark span {
+    font-size: 8px;
+  }
+  .film-tools {
+    gap: 17px;
+  }
+  #intro-copy .film-mark svg {
+    width: 30px;
+  }
+  #film-full svg {
+    width: 19px;
+  }
+  #film-audio svg {
+    width: 23px;
+  }
+  .earth-time {
+    gap: 9px;
+    font-size: 10px;
+  }
+  .earth-time time {
+    font-size: 12px;
+  }
+  .film-bottom {
+    gap: 9px;
+  }
+}
+@media (max-width: 530px) {
+  .film-tools button span {
+    display: none;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #intro-copy {
+    --top: 4px;
+  }
+  .play-symbol {
+    width: 39px;
+  }
+  #intro-copy #start-btn {
+    margin-top: 19px;
+  }
+  .title-sequence p {
+    font-size: 8px;
+  }
+  #intro-copy h1 {
+    font-size: min(6vw, 11vh);
+  }
+}
+
+#prologue-dissolve {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+  background: #03050a;
+  transform-origin: 58% 57%;
+}
+@media (orientation: portrait) {
+  #prologue-dissolve {
+    transform-origin: 36% 68%;
+  }
+}
+.expedition-active {
+  isolation: isolate;
+  background: #030508;
+}
+.expedition-active .universe-stage {
+  opacity: 1 !important;
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+.expedition-active:not(.universe-ready) #scene-fallback {
+  opacity: 0.25;
+  pointer-events: none;
+}
+.expedition-active .scene-scrim {
+  opacity: 1;
+  background:
+    linear-gradient(
+      180deg,
+      #02050ae0,
+      transparent 24%,
+      #03081120 36%,
+      #020610c4 65%,
+      #02050af7 100%
+    ),
+    radial-gradient(ellipse at 50% 44%, transparent 27%, #00040a75);
+}
+.voyage-in-flight .scene-scrim {
+  background:
+    linear-gradient(90deg, #02060ed6, transparent 73%),
+    linear-gradient(0deg, #02050ad9, transparent 43%, #02050a0a 70%, #02050aa8);
+}
+.expedition-active .grain {
+  opacity: 0.028;
+}
+.expedition-active #expedition .expedition-header {
+  opacity: 1;
+}
+.expedition-tools button,
+#voyage-exit,
+.expedition-logo {
+  color: #fff8ee;
+  text-shadow: 0 1px 8px #0009;
+}
+.expedition-tools button {
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  min-height: 42px;
+}
+.expedition-logo span,
+.voyage-coordinates,
+.question-scene-label,
+.flight-route,
+.flight-year small {
+  display: none;
+}
+#expedition .expedition-footer {
+  justify-content: center;
+  bottom: max(3.5vh, 16px);
+}
+#voyage-status,
+#voyage-distance {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#voyage-stations i {
+  width: clamp(24px, 4.4vw, 80px);
+  height: 1px;
+}
+#voyage-stations i.current {
+  background: #f6dbb8;
+  box-shadow: 0 0 7px #fde4c4;
+}
+#question-panel,
+#arrival-panel {
+  text-shadow: 0 1px 12px #000b;
+}
+#question-panel {
+  bottom: 8vh;
+  max-width: 94vw;
+}
+#question-panel .voyage-eyebrow,
+#arrival-panel .voyage-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  color: #ffead0;
+}
+#voyage-question {
+  color: #fffaf3;
+  text-wrap: balance;
+}
+#voyage-question-sub,
+#arrival-description,
+.question-bottom button,
+#answer-hint,
+#voyage-validation,
+.arrival-autoplay {
+  font-size: 13px;
+  color: #e1e3e6;
+}
+#voyage-validation:empty {
+  min-height: 0;
+  margin: 0;
+}
+.question-bottom button,
+#answer-hint,
+.arrival-autoplay {
+  font-size: 11px;
+  color: #c6cbd0;
+}
+#voyage-answers {
+  min-height: 0;
+}
+#continue-voyage,
+#skip-flight {
+  border: 0;
+  background: none;
+  letter-spacing: 0.14em;
+  font-size: 13px;
+  color: #ffe1bc;
+  padding: 12px 6px;
+  min-height: 44px;
+}
+#continue-voyage:hover,
+#skip-flight:hover {
+  color: white;
+  text-shadow: 0 0 22px #fff9cf;
+}
+#flight-narration {
+  font-size: clamp(16px, 1.4vw, 26px);
+  text-wrap: balance;
+  width: min(85%, 32em);
+  max-width: none;
+  color: #fff8ee;
+  text-shadow: 0 2px 14px #000;
+}
+.flight-year > span,
+.arrival-number {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  color: #ffedd9;
+}
+.flight-metrics > div > span {
+  font-size: 12px;
+  color: #f5ede0;
+}
+.flight-metrics small {
+  font-size: 12px;
+  color: #f1e7de;
+}
+#skip-flight {
+  right: 4%;
+  bottom: 6vh;
+}
+#arrival-panel {
+  bottom: 9vh;
+}
+#arrival-title {
+  color: #fff9ec;
+  font-size: clamp(22px, 2vw, 38px);
+}
+#continue-voyage {
+  margin-top: 13px;
+}
+.arrival-autoplay {
+  margin-top: 5px;
+}
+@media (max-width: 760px) {
+  .expedition-tools button {
+    font-size: 11px;
+  }
+  #question-panel {
+    width: calc(100% - 32px);
+    bottom: 7vh;
+  }
+  #question-panel .voyage-eyebrow,
+  #arrival-panel .voyage-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.17em;
+  }
+  #voyage-question-sub,
+  #arrival-description {
+    font-size: 11px;
+  }
+  #voyage-answers {
+    margin-top: 16px;
+  }
+  .question-bottom {
+    margin-top: 5px;
+    gap: 0 20px;
+  }
+  #answer-hint,
+  .arrival-autoplay {
+    font-size: 10px;
+  }
+  #flight-narration {
+    top: 50%;
+  }
+  .flight-metrics > div > span {
+    font-size: 10px;
+  }
+  #skip-flight {
+    font-size: 11px;
+  }
+  .voyage-in-flight .scene-scrim {
+    background:
+      linear-gradient(0deg, #02050af5, transparent 58%, #02050aab),
+      linear-gradient(90deg, #02050a75, transparent);
+  }
+}
+@media (max-height: 670px) {
+  #voyage-answers {
+    margin-top: 10px;
+  }
+  #question-panel .voyage-eyebrow {
+    margin-bottom: 7px;
+  }
+  #voyage-question {
+    font-size: 19px;
+  }
+  .expedition-header {
+    top: 7px;
+  }
+  .question-bottom {
+    margin-top: 0;
+  }
+}
+@media (max-height: 510px) {
+  #expedition {
+    overflow-y: auto;
+  }
+  #question-panel,
+  #arrival-panel {
+    position: relative;
+    top: 115px;
+    bottom: auto;
+    padding-bottom: 24px;
+  }
+  #expedition .expedition-footer,
+  #answer-hint {
+    display: none;
+  }
+  .flight-year {
+    top: 22%;
+  }
+  .flight-year > span {
+    font-size: 52px;
+  }
+  #flight-narration {
+    top: 44%;
+  }
+  .flight-metrics {
+    bottom: 50px;
+  }
+  .flight-progress {
+    bottom: 30px;
+  }
+  #skip-flight {
+    bottom: 2vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-symbol:after,
+  #film-audio svg {
+    animation: none !important;
+  }
+  .expedition-active .universe-stage {
+    transition: none;
+  }
+}
+.voyage-in-flight .universe-stage {
+  opacity: calc(0.07 + var(--passage, 1) * 0.93);
+  transition: none;
+}
+@media (max-width: 560px) {
+  #voyage-question .second-clause {
+    display: block;
+  }
+  #voyage-question {
+    font-size: min(5.65vw, 23px);
+  }
+}
+/* Epilogue: one sky, a single line of credits, optional analysis afterwards. */
+#details-btn,
+#film-return {
+  display: none;
+}
+.result-mode:not(.closing) #film-return {
+  display: inline-block;
+  background: none;
+  font-size: 12px;
+  padding: 10px;
+  color: #efca9e;
+}
+.result-mode .header {
+  border: none;
+}
+.result-mode .render-status {
+  display: none;
+}
+.result-mode:not(.closing) .footer {
+  padding-bottom: 98px;
+}
+.closing {
+  overflow: hidden;
+}
+.closing .shell,
+.closing #main,
+.closing #main .hero,
+.closing #map-container {
+  display: contents;
+}
+.closing .header {
+  position: fixed;
+  top: 0;
+  left: 4vw;
+  right: 4vw;
+  z-index: 4;
+}
+.closing .scene-scrim {
+  background: linear-gradient(0deg, #020308f5, transparent 68%);
+}
+.closing .footer,
+.closing .header-nav,
+.closing .header-divider,
+.closing .cosmos,
+.closing .map-head,
+.closing .map-axis,
+.closing .map-legend,
+.closing .map-detail,
+.closing .result-invitation,
+.closing .reclaim-note,
+.closing .drag-hint,
+.closing #result-copy .eyebrow,
+.closing #immersion-btn,
+.closing .camera-controls button:not(#scene-pause) {
+  display: none !important;
+}
+.closing .space-controls {
+  right: 4vw;
+  bottom: 3vh;
+  border: none;
+  backdrop-filter: none;
+  background: none;
+  padding: 0;
+}
+.closing .camera-controls {
+  border: none;
+}
+.closing #result-hitarea {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  height: 59%;
+  z-index: 2;
+  pointer-events: auto;
+}
+.closing #result-copy {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 6vh;
+  padding: 0;
+  z-index: 3;
+  text-align: center;
+  max-width: none;
+  width: min(94%, 770px);
+  animation: credits 2.3s ease both;
+}
+@keyframes credits {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.closing #result-title {
+  font: 400 clamp(22px, 2.1vw, 39px)/1.6 var(--serif);
+  letter-spacing: 0.09em;
+  color: #fff5e6;
+}
+.closing #result-title br {
+  display: none;
+}
+.closing .result-number {
+  font:
+    400 clamp(44px, 7.2vh, 90px)/1.22 Georgia,
+    serif;
+  margin: 1.5vh auto;
+  color: #ffe1b9;
+  letter-spacing: 0.01em;
+}
+.closing .result-meaning {
+  font-size: 13px;
+  color: #e5e1db;
+  letter-spacing: 0.1em;
+  line-height: 2;
+}
+.closing .reclaim {
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  padding: 0;
+  margin: 1.5vh auto 0;
+  max-width: none;
+}
+.closing .reclaim-top,
+.closing .result-actions {
+  justify-content: center;
+  gap: 18px;
+  font-size: 13px;
+}
+.closing .result-actions {
+  margin-top: 1.4vh;
+  gap: 30px;
+}
+.closing .result-actions button,
+.closing #reclaim-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0;
+  font: 400 13px var(--sans);
+  letter-spacing: 0.09em;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: #eeceab;
+  gap: 10px;
+  min-width: 0;
+  width: auto;
+}
+.closing .result-actions button:hover,
+.closing #reclaim-btn:hover {
+  color: white;
+}
+.closing #result-copy .save-message {
+  margin: 0;
+  min-height: 0;
+}
+@media (max-width: 650px) {
+  .closing #result-title br {
+    display: block;
+  }
+  .closing #result-title {
+    font-size: 21px;
+  }
+  .closing #result-copy {
+    bottom: 8vh;
+  }
+  .closing .result-meaning,
+  .closing .reclaim-top {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .closing .result-actions {
+    gap: 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .closing .result-actions button,
+  .closing #reclaim-btn {
+    font-size: 11px;
+    letter-spacing: 0;
+    gap: 3px;
+  }
+  .closing .space-controls {
+    left: auto;
+    right: 3vw;
+    bottom: 1.6vh;
+    transform: none;
+    width: auto;
+  }
+  .closing #result-hitarea {
+    height: 48%;
+  }
+}
+@media (max-height: 670px) {
+  .closing #result-copy {
+    bottom: 5vh;
+  }
+  .closing #result-title {
+    font-size: 17px;
+  }
+  .closing #result-title br {
+    display: none;
+  }
+  .closing .result-number {
+    font-size: 35px;
+  }
+  .closing #result-hitarea {
+    height: 48%;
+  }
+  .closing .result-actions {
+    margin: 0;
+  }
+}
+@media (max-height: 480px) {
+  .closing #result-copy {
+    bottom: 2vh;
+  }
+  .closing .result-meaning {
+    display: none;
+  }
+  .closing #result-hitarea {
+    height: 36%;
+  }
+  .closing .result-number {
+    margin: 0;
+  }
+  .closing .reclaim {
+    margin: 0;
+  }
+}
+.closing #details-btn {
+  display: inline-flex;
+}
+.closing #result-title {
+  max-width: none;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto;
+}
+.closing .result-actions .primary:before {
+  display: none;
+}
+.closing #result-copy {
+  pointer-events: none;
+}
+.closing #result-copy button {
+  pointer-events: auto;
+}
+.closing .space-controls #scene-pause {
+  width: 42px;
+  height: 42px;
+}
+.closing:not(.universe-ready) #scene-fallback {
+  display: none;
+}
+.closing:not(.universe-ready) #result-hitarea {
+  cursor: default;
+}
+@media (max-width: 650px) {
+  .closing #result-hitarea {
+    height: 57%;
+  }
+}
+@media (max-height: 670px) {
+  .closing #result-hitarea {
+    height: 44%;
+  }
+}
+@media (max-height: 420px) {
+  .closing #result-hitarea {
+    height: 32%;
+  }
+}
+@font-face {
+  font-family: "Moment Titles";
+  src: url("vendor/type/title.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+#intro-copy h1,
+#intro-copy #start-btn,
+.film-mark {
+  font-family: "Moment Titles", var(--serif);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing #result-copy {
+    animation: none;
+  }
+}
+/* Hold the HUD off the point of convergence; let the landscape fill the final frame. */
+#expedition:is([data-phase="departure"], [data-phase="flight"]) #flight-panel {
+  opacity: 1;
+  animation: none;
+}
+#flight-panel > :not(button) {
+  opacity: var(--film-opacity, 1);
+}
+#flight-narration {
+  width: min(37vw, 22em);
+  text-shadow:
+    0 1px 9px #000,
+    0 2px 17px #000;
+}
+.flight-year > span {
+  text-shadow: 0 4px 32px #02081891;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) and (min-height: 551px) {
+  .flight-year {
+    top: 13%;
+    left: 6%;
+  }
+  #flight-narration {
+    width: 94%;
+    left: 3%;
+    right: 3%;
+    top: 66%;
+    font-size: clamp(13px, 3.65vw, 17px);
+    line-height: 1.6;
+  }
+}
+/* Leave the viewfinder clear until the runner breaks through the skyline. */
+#flight-panel
+  > :is(.flight-route, .flight-year, .flight-metrics, .flight-progress) {
+  opacity: calc(var(--instrument-opacity, 1) * var(--film-opacity, 1));
+}
+#flight-panel.remembering #flight-narration {
+  top: auto;
+  bottom: 15%;
+  left: 5%;
+  width: 90%;
+  text-align: center;
+  font: 400 clamp(16px, 1.52vw, 25px)/1.8 var(--serif);
+  letter-spacing: 0.13em;
+  color: #fff5da;
+  text-shadow:
+    0 1px 4px #000,
+    0 1px 20px #000;
+}
+.voyage-in-flight:has(.remembering) .scene-scrim {
+  background: linear-gradient(
+    0deg,
+    #02060ee8,
+    transparent 35%,
+    transparent 78%,
+    #02050aa8
+  );
+}
+@media (max-width: 650px) {
+  #flight-panel.remembering #flight-narration {
+    bottom: max(125px, 17%);
+    font-size: clamp(13px, 4vw, 18px);
+    letter-spacing: 0.07em;
+  }
+}
+#expedition:is([data-phase="flight"], [data-phase="departure"]) #flight-panel {
+  opacity: 1;
+  animation: none;
+}
