@@ -6,6 +6,7 @@ import { makeGalaxy, spiral } from "./galaxy.js";
 import { OrbitShot } from "./orbit-shot.js";
 import * as THREE from "three";
 import { TimeTunnel } from "./time-tunnel.js";
+import { t } from "./i18n.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
@@ -15,35 +16,35 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 const TAU = Math.PI * 2;
 const CHAPTERS = [
   {
-    name: "生命星环",
+    get name() { return t("scene.chapters.0"); },
     en: "THE ORBIT OF A LIFE",
     color: "#e6b582",
     camera: [1.5, 4.5, 25],
     size: 0.048,
   },
   {
-    name: "梦境潮汐",
+    get name() { return t("scene.chapters.1"); },
     en: "A SEA BENEATH CONSCIOUSNESS",
     color: "#73b8d8",
     camera: [1, 12, 24],
     size: 0.048,
   },
   {
-    name: "日常引力",
+    get name() { return t("scene.chapters.2"); },
     en: "THE WEIGHT OF OUR DAYS",
     color: "#d4a57d",
     camera: [10, 6, 25],
     size: 0.045,
   },
   {
-    name: "微光之弦",
+    get name() { return t("scene.chapters.3"); },
     en: "THE THREADS THAT MAKE A LIFE",
     color: "#bd9cd8",
     camera: [4, 3, 25],
     size: 0.05,
   },
   {
-    name: "注意力视界",
+    get name() { return t("scene.chapters.4"); },
     en: "ON THE EDGE OF ATTENTION",
     color: "#d18caa",
     camera: [0, 4, 25],
@@ -568,40 +569,60 @@ export class Universe {
     this.updateRegion();
     this.pulseAt = this.elapsed;
     this.dirty = true;
+    this.updateAccessible(s, d);
+  }
+  updateAccessible(s, d) {
     const accessible =
-      `生命共 ${d.total} 周。` +
-      s.categories.map((cat, i) => `${cat.name} ${d.values[i]} 周`).join("，");
+      t("scene.accessible", { total: d.total }) +
+      s.categories
+        .map((cat, i) =>
+          t("scene.accessibleItem", { name: cat.name, weeks: d.values[i] }),
+        )
+        .join(t("scene.accessibleJoin"));
     document
       .getElementById("result-hitarea")
-      .setAttribute(
-        "aria-label",
-        accessible + "。拖动旋转，方向键探索，加减键缩放。",
-      );
+      .setAttribute("aria-label", accessible + t("scene.accessibleHint"));
   }
-  changeChapter(s, key) {
-    const config =
-      s.mode === "intro"
+  chapterConfig(s) {
+    return s.mode === "intro"
+      ? {
+          name: t("scene.introName"),
+          en: "BEYOND THE EVENT HORIZON",
+          color: "#e6b582",
+          camera: [0, 4.3, 26],
+          size: 0.027,
+        }
+      : s.mode === "result"
         ? {
-            name: "时间奇点",
-            en: "BEYOND THE EVENT HORIZON",
-            color: "#e6b582",
-            camera: [0, 4.3, 26],
-            size: 0.027,
+            name: t("scene.resultName"),
+            en: "A UNIVERSE THAT IS ONLY YOURS",
+            color: "#d7b08f",
+            camera: [0, 2.5, 26],
+            size: 0.055,
           }
-        : s.mode === "result"
-          ? {
-              name: "命运星云",
-              en: "A UNIVERSE THAT IS ONLY YOURS",
-              color: "#d7b08f",
-              camera: [0, 2.5, 26],
-              size: 0.055,
-            }
-          : CHAPTERS[s.step];
-    this.targetColor.set(config.color);
-    this.sizeTarget = config.size;
+        : CHAPTERS[s.step];
+  }
+  applyChapterLabel(config) {
     document.getElementById("scene-name").textContent = config.name;
     document.getElementById("scene-en").textContent = config.en;
     document.getElementById("immersive-chapter").textContent = config.en;
+  }
+  // Re-translate every 3D-side label without touching geometry or the camera.
+  localize() {
+    const s = this.getState();
+    this.applyChapterLabel(this.chapterConfig(s));
+    this.buildLabels(s);
+    this.updateAccessible(s, s.distribution);
+    const hit = document.getElementById("immersive-hitarea");
+    if (hit) hit.setAttribute("aria-label", t("scene.immersiveLabel"));
+    this.lens?.localize();
+    this.dirty = true;
+  }
+  changeChapter(s, key) {
+    const config = this.chapterConfig(s);
+    this.targetColor.set(config.color);
+    this.sizeTarget = config.size;
+    this.applyChapterLabel(config);
     this.cameraTween = {
       from: this.camera.position.clone(),
       to: new THREE.Vector3(...config.camera),
@@ -645,19 +666,19 @@ export class Universe {
           ? []
           : [
               {
-                name: "已经走过",
+                name: t("scene.labelPast"),
                 number: `${(s.age * 52).toLocaleString()} WEEKS`,
                 pos: new THREE.Vector3(-5.1, 2.4, 0.9),
                 category: 0,
               },
               {
-                name: "此刻",
+                name: t("scene.labelNow"),
                 number: "YOU ARE HERE",
                 pos: new THREE.Vector3(2.6, 1, 2.1),
                 category: 5,
               },
               {
-                name: "余下的可能",
+                name: t("scene.labelRemaining"),
                 number: `${((s.life - s.age) * 52).toLocaleString()} WEEKS`,
                 pos: new THREE.Vector3(5.7, -1.9, 1),
                 category: 5,
@@ -670,13 +691,13 @@ export class Universe {
         0,
         specs.length,
         {
-          name: s.step === 0 ? "已经走过" : s.categories[index].name,
+          name: s.step === 0 ? t("scene.labelPast") : s.categories[index].name,
           number: `${s.distribution.values[index].toLocaleString()} WEEKS`,
           pos: new THREE.Vector3(-5, 2, 1),
           category: index,
         },
         {
-          name: "每一次选择",
+          name: t("scene.labelChoices"),
           number: "SHAPES YOUR UNIVERSE",
           pos: new THREE.Vector3(5, -2, 1),
           category: 5,
@@ -868,7 +889,7 @@ export class Universe {
       el.setAttribute("role", "region");
       el.setAttribute(
         "aria-label",
-        "全屏三维宇宙。方向键旋转，加减键缩放，Escape 退出。",
+        t("scene.immersiveLabel"),
       );
       el.tabIndex = 0;
       document.body.appendChild(el);

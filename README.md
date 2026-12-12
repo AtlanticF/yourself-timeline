@@ -28,5 +28,6 @@ python3 -m http.server 8080 --bind 127.0.0.1
 - `universe.js`、`galaxy.js`、`lens.js`：Three.js 场景和后处理、星云、逐实例投影拾取和焦点控制。装饰尘埃不参与计数。总周数按每年 52 周计算，未来按每日时长分配，余数按最大小数部分分配。晶体是时间等价量，并非预测某个具体日期会发生什么。
 - `score.js`：Web Audio 实时编排六八拍旋律、延音弦乐、钟音、混响、回声与触摸反馈。不使用录音、采样或音频文件。
 - `app.js`：应用状态、分配计算、导出和界面。`index.html` 与各 CSS 文件负责排版、控件及可访问性。
+- `i18n.js`、`locales/zh-CN.js`、`locales/en.js`、`i18n.css`：中英双语支持。首次访问按浏览器语言选择（非中文即英文），点击界面上的「EN / 中」按钮可随时切换，选择记入 `localStorage` 的 `moment.locale`。静态文案用 `data-i18n` 声明，运行时文案通过 `t()` / `table()` 读取；切换语言只重绘文案，不重启三维场景、配乐或旅程状态。缺失的英文条目回退到中文。
 
 项目没有外部照片、视频、预制贴图或音轨。内置代码依赖为 Three.js r170 及其 addons（`vendor/three/LICENSE`）；标题字形使用本地字体子集（`vendor/type/OFL.txt`），其余文字使用系统字体。

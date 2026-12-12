@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { score } from "./score.js";
 import { atmosphere } from "./orbit-shot.js";
+import { t as tr } from "./i18n.js";
 const $ = (id) => document.getElementById(id);
 // The visual lens and CPU picker share the same unwarped centre, including the
 // camera view offset. Only the surrounding dust is displaced by the pointer.
@@ -153,7 +154,19 @@ export class WeekLens {
       k = this.scene.cats[i];
     const ordinal =
       i - s.distribution.values.slice(0, k).reduce((a, b) => a + b, 0) + 1;
-    return `${s.categories[k].name} · 第 ${ordinal.toLocaleString()} / ${s.distribution.values[k].toLocaleString()} 周`;
+    return tr("lens.describe", {
+      name: s.categories[k].name,
+      ordinal: ordinal.toLocaleString(),
+      total: s.distribution.values[k].toLocaleString(),
+    });
+  }
+  // Refresh the visible caption without touching the pick/hover state.
+  localize() {
+    if (this.hover >= 0)
+      this.ui.innerHTML =
+        this.describe(this.hover) +
+        tr("lens.crystal", { n: String(this.hover + 1).padStart(4, "0") });
+    if (this.pin >= 0) $("week-name").textContent = this.describe(this.pin);
   }
   inspect(e, commit = false) {
     const u = this.scene,
@@ -201,7 +214,7 @@ export class WeekLens {
     if (i !== this.hover)
       this.ui.innerHTML =
         this.describe(i) +
-        `<small>时间晶体 ${String(i + 1).padStart(4, "0")} · 点击锁定</small>`;
+        tr("lens.crystal", { n: String(i + 1).padStart(4, "0") });
     this.hover = i;
     u.interaction.style.cursor = "pointer";
     if (commit) {

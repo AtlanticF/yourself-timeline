@@ -1,0 +1,103 @@
+/* Language switch + the few typographic adjustments English copy needs. */
+.lang-toggle {
+  flex: none;
+  background: none;
+  border: 1px solid #bfc6da2e;
+  border-radius: 2px;
+  color: #9ba5ac;
+  font: 400 9px var(--sans);
+  letter-spacing: 0.18em;
+  line-height: 1;
+  padding: 8px 9px;
+  min-width: 32px;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.lang-toggle:hover {
+  color: #edcfaa;
+  border-color: #c6b08a77;
+}
+.lang-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.expedition-tools .lang-toggle {
+  font-size: 9px;
+  color: #aaa6ad;
+  padding: 8px 10px;
+  min-height: 32px;
+}
+#intro-copy .film-tools .lang-toggle {
+  min-height: 36px;
+  padding: 9px 10px;
+  color: #d9d4cd;
+  border-color: #bfc6da33;
+  letter-spacing: 0.14em;
+}
+#intro-copy .film-tools .lang-toggle:hover {
+  color: #ffdbac;
+}
+#immersive-ui > .lang-toggle {
+  position: absolute;
+  top: 33px;
+  right: 178px;
+  pointer-events: auto;
+  background: #12151d66;
+  backdrop-filter: blur(12px);
+  border-color: #c6b08a55;
+  color: #e3c8a8;
+  padding: 13px 14px;
+}
+@media (max-width: 760px) {
+  .header-right .lang-toggle {
+    padding: 6px 7px;
+    min-width: 26px;
+    font-size: 8px;
+  }
+  #immersive-ui > .lang-toggle {
+    right: 150px;
+    padding: 11px 10px;
+  }
+}
+/* On narrow screens the Latin tagline would collide with the tool cluster. */
+@media (max-width: 530px) {
+  html[lang="en"] .film-mark span {
+    display: none;
+  }
+}
+
+/* "Moment Titles" is a Chinese glyph subset; English titles need a Latin face
+   and tighter tracking so they stay inside the same composition. */
+html[lang="en"] #intro-copy h1,
+html[lang="en"] #intro-copy #start-btn,
+html[lang="en"] .film-mark {
+  font-family: Georgia, "Times New Roman", var(--serif);
+}
+html[lang="en"] #intro-copy h1 {
+  font-size: clamp(32px, min(4.3vw, 7.6vh), 96px);
+  letter-spacing: 0.075em;
+  padding-left: 0.075em;
+}
+html[lang="en"] #intro-copy #start-btn,
+html[lang="en"] .film-mark {
+  letter-spacing: 0.13em;
+}
+html[lang="en"] .brand-name {
+  letter-spacing: 0.06em;
+}
+html[lang="en"] .voyage-eyebrow,
+html[lang="en"] .step-counter {
+  letter-spacing: 0.14em;
+}
+html[lang="en"] dialog {
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  padding: 36px;
+}
+html[lang="en"] dialog p {
+  font-size: 11.5px;
+  line-height: 1.9;
+  margin-top: 15px;
+}

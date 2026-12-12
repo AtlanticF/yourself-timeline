@@ -1,25 +1,9 @@
 import * as THREE from "three";
+import { table } from "./i18n.js";
 
 // Each memory is a small backlit diorama. Everything on its glass is drawn locally.
-export const recollections = [
-  [
-    "还记得，第一次放飞的纸飞机吗？",
-    "秋千荡到最高，像要飞起来。",
-    "那时，总觉得长大还有很久。",
-  ],
-  ["灯熄了，月亮还醒着。", "梦里，鲸鱼游过屋顶。", "醒来前，我们都会飞。"],
-  [
-    "清晨，站台上的第一班车。",
-    "咖啡凉了，时针还在走。",
-    "下班时，城市已经亮了。",
-  ],
-  ["雨落下来，熟悉的路口。", "窗里有灯，灶上有热汤。", "有人把晚饭留到很晚。"],
-  [
-    "亮起的屏幕，划走的黄昏。",
-    "一条消息，又一条。",
-    "抬头时，原来有这么多星星。",
-  ],
-];
+// Captions live in the locale tables; the artwork itself is language-neutral.
+export const recollections = () => table("memories");
 const TAU = 2 * Math.PI;
 export function printMemory(chapter, beat) {
   const canvas = document.createElement("canvas");

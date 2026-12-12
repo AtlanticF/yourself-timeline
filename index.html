@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="./expedition.css" />
     <link rel="stylesheet" href="./film.css" />
     <link rel="stylesheet" href="./interaction.css" />
+    <link rel="stylesheet" href="./i18n.css" />
   </head>
   <body class="opening">
     <div class="universe-stage">
@@ -37,59 +38,68 @@
     ></div>
     <aside id="week-focus" hidden>
       <span id="week-name" role="status"></span
-      ><button id="lens-focus">靠近</button
-      ><button id="lens-reset">复位</button>
+      ><button id="lens-focus" data-i18n="dom.lensFocus">靠近</button
+      ><button id="lens-reset" data-i18n="dom.lensReset">复位</button>
     </aside>
-    <p class="film-gesture">悬停探寻 · 点击锁定 · 拖动旋转 · 滚轮或双指缩放</p>
+    <p class="film-gesture" data-i18n="dom.filmGesture">悬停探寻 · 点击锁定 · 拖动旋转 · 滚轮或双指缩放</p>
     <div class="scene-tooltip" id="scene-tooltip" role="status" hidden></div>
     <div
       id="scene-labels"
       role="group"
       class="scene-labels"
       aria-label="空间中的时间坐标"
+      data-i18n-attr="aria-label:dom.sceneLabelsLabel"
     ></div>
     <div id="immersive-ui" hidden>
       <a class="immersive-brand"
+        data-i18n="dom.immersiveBrand"
+        data-i18n-mode="first"
         >此刻 <span>MOMENT / AN EXPLORATION OF TIME</span></a
-      ><button id="exit-immersion">退出沉浸 <span>ESC ↗</span></button>
+      ><button id="exit-immersion" data-i18n="dom.exitImmersion" data-i18n-mode="first">退出沉浸 <span>ESC ↗</span></button>
+      <button class="lang-toggle" type="button" aria-label="切换语言">EN</button>
       <div class="immersive-poem">
         <span id="immersive-chapter">BEYOND THE HORIZON</span>
-        <p>时间没有形状，直到你置身其中。</p>
-        <small>拖动旋转 · 滚轮靠近 · 触碰星光</small>
+        <p data-i18n="dom.immersivePoem">时间没有形状，直到你置身其中。</p>
+        <small data-i18n="dom.immersiveHint">拖动旋转 · 滚轮靠近 · 触碰星光</small>
         <div class="immersive-actions">
-          <button id="immersive-pause">暂停宇宙</button
-          ><button id="capture-universe">收藏这个宇宙 ↓</button>
+          <button id="immersive-pause" data-i18n="dom.immersivePause">暂停宇宙</button
+          ><button id="capture-universe" data-i18n="dom.captureUniverse">收藏这个宇宙 ↓</button>
         </div>
         <span id="capture-status" role="status"></span>
       </div>
     </div>
-    <section id="expedition" hidden aria-label="时空旅行" data-phase="question">
+    <section id="expedition" hidden aria-label="时空旅行" data-phase="question" data-i18n-attr="aria-label:dom.expeditionLabel">
       <div
         id="expedition-space"
         tabindex="0"
         role="region"
         aria-label="左右拨动天空或使用方向键调整时间，向上滑动天空或按回车穿越。"
+        data-i18n-attr="aria-label:dom.expeditionSpaceLabel"
       ></div>
       <span id="launch-cue" hidden></span>
       <header class="expedition-header">
-        <a class="expedition-logo">此刻<span>THE VOYAGE WITHIN</span></a>
+        <a class="expedition-logo" data-i18n="dom.expeditionLogo" data-i18n-mode="first">此刻<span>THE VOYAGE WITHIN</span></a>
         <div class="voyage-coordinates">
-          <i></i><span id="station-coordinate">坐标 01 / 生命的起点</span>
+          <i></i><span id="station-coordinate" data-i18n="dom.stationCoordinate">坐标 01 / 生命的起点</span>
         </div>
         <div class="expedition-tools">
           <button
             id="voyage-sound"
             aria-pressed="false"
             aria-label="开启旅行环境音"
+            data-i18n-attr="aria-label:dom.voyageSoundLabel"
+            data-i18n="dom.voyageSound"
+            data-i18n-mode="first"
           >
             开启配乐</button
-          ><button id="voyage-pause" aria-pressed="false">暂停航行</button
-          ><button id="voyage-exit">暂离 <span>↗</span></button>
+          ><button id="voyage-pause" aria-pressed="false" data-i18n="dom.voyagePause">暂停航行</button
+          ><button id="voyage-exit" data-i18n="dom.voyageExit" data-i18n-mode="first">暂离 <span>↗</span></button>
+          <button class="lang-toggle" type="button" aria-label="切换语言">EN</button>
         </div>
       </header>
       <div class="question-scene-label">
         <span id="question-world-en">THE FIRST COORDINATE</span>
-        <p id="question-world-name">每一场旅行，都从你开始。</p>
+        <p id="question-world-name" data-i18n="dom.questionWorldName">每一场旅行，都从你开始。</p>
       </div>
 
       <section id="question-panel" aria-labelledby="voyage-question">
@@ -99,72 +109,73 @@
         <div id="voyage-answers"></div>
         <p id="voyage-validation" role="status"></p>
         <div class="question-bottom">
-          <button id="voyage-back">← 回到上一片时空</button>
+          <button id="voyage-back" data-i18n="dom.voyageBack">← 回到上一片时空</button>
         </div>
       </section>
-      <section id="flight-panel" hidden aria-label="正在穿越时空">
+      <section id="flight-panel" hidden aria-label="正在穿越时空" data-i18n-attr="aria-label:dom.flightPanelLabel">
         <p class="flight-route">
-          <span id="flight-origin">生命起点</span><i></i
-          ><span id="flight-destination">此刻</span>
+          <span id="flight-origin" data-i18n="dom.flightOrigin">生命起点</span><i></i
+          ><span id="flight-destination" data-i18n="dom.flightDestination">此刻</span>
         </p>
         <div class="flight-year">
           <span id="flight-year">1998</span
           ><small id="flight-year-caption">YEARS PASS. YOU BECOME.</small>
         </div>
-        <p id="flight-narration">正在穿过你已经走过的岁月</p>
+        <p id="flight-narration" data-i18n="dom.flightNarration">正在穿过你已经走过的岁月</p>
         <div class="flight-metrics">
           <div>
-            <span id="assigned-label">归入记忆的时间</span
+            <span id="assigned-label" data-i18n="dom.assignedLabel">归入记忆的时间</span
             ><output id="flight-assigned" aria-live="off">0</output
-            ><small>周</small>
+            ><small data-i18n="dom.weekShort">周</small>
           </div>
           <span class="metric-divider"></span>
           <div>
-            <span id="pool-label">尚未安排的生命</span
+            <span id="pool-label" data-i18n="dom.poolLabel">尚未安排的生命</span
             ><output id="flight-pool" aria-live="off">4,264</output
-            ><small>周</small>
+            ><small data-i18n="dom.weekShort">周</small>
           </div>
         </div>
         <div
           class="flight-progress"
           role="progressbar"
           aria-label="本次时空穿越进度"
+          data-i18n-attr="aria-label:dom.flightProgressLabel"
           aria-valuemin="0"
           aria-valuemax="100"
           aria-valuenow="0"
         >
           <span id="flight-progress-fill"></span>
         </div>
-        <button id="skip-flight">跳过这段穿越 <span>→</span></button>
+        <button id="skip-flight" data-i18n="dom.skipFlight" data-i18n-mode="first">跳过这段穿越 <span>→</span></button>
       </section>
       <section id="arrival-panel" hidden aria-labelledby="arrival-title">
-        <p class="voyage-eyebrow" id="arrival-eyebrow">ARRIVAL / 时光已抵达</p>
+        <p class="voyage-eyebrow" id="arrival-eyebrow" data-i18n="dom.arrivalEyebrow">ARRIVAL / 时光已抵达</p>
         <div class="arrival-number">
-          <span id="arrival-number">1,456</span><small>周</small>
+          <span id="arrival-number">1,456</span><small data-i18n="dom.weekShort">周</small>
         </div>
         <h2 id="arrival-title" tabindex="-1"></h2>
         <p id="arrival-description"></p>
         <div id="arrival-allocation" class="arrival-allocation"></div>
-        <button id="continue-voyage">继续前往下一片时空 <span>→</span></button
+        <button id="continue-voyage" data-i18n="dom.continueVoyage" data-i18n-mode="first">继续前往下一片时空 <span>→</span></button
         ><span class="arrival-autoplay" id="arrival-autoplay"
-          >停留片刻，让时间沉淀。</span
+           data-i18n="dom.arrivalAutoplay">停留片刻，让时间沉淀。</span
         >
       </section>
       <footer class="expedition-footer">
-        <span id="voyage-status" role="status">等待你的第一个答案</span>
-        <div id="voyage-stations" role="group" aria-label="旅程进度"></div>
-        <span id="voyage-distance">0 / 5 次穿越</span>
+        <span id="voyage-status" role="status" data-i18n="dom.voyageStatus">等待你的第一个答案</span>
+        <div id="voyage-stations" role="group" aria-label="旅程进度" data-i18n-attr="aria-label:dom.voyageStationsLabel"></div>
+        <span id="voyage-distance" data-i18n="dom.voyageDistance">0 / 5 次穿越</span>
       </footer>
     </section>
 
     <div class="grain" aria-hidden="true"></div>
     <div class="shell">
       <header class="header">
-        <a class="brand" href="#" aria-label="此刻，回到首页"
+        <a class="brand" href="#" aria-label="此刻，回到首页" data-i18n-attr="aria-label:dom.brandLabel"
           ><span class="brand-icon" aria-hidden="true"></span
           ><span
-            ><span class="brand-name">此刻</span
-            ><span class="brand-en">MOMENT</span></span
+            ><span class="brand-name" data-i18n="dom.brandName">此刻</span
+            ><span class="brand-en" data-i18n="dom.brandEn">MOMENT</span></span
           ></a
         >
         <div class="render-status">
@@ -172,28 +183,30 @@
           ><small>WAITING FOR DEPARTURE</small>
         </div>
         <div class="header-right">
-          <button id="film-return">返回终幕</button>
-          <nav class="header-nav" aria-label="主导航">
-            <button class="nav-link active" id="journey-link">时间之旅</button
-            ><button class="nav-link" data-dialog="about">关于此刻</button>
+          <button id="film-return" data-i18n="dom.filmReturn">返回终幕</button>
+          <nav class="header-nav" aria-label="主导航" data-i18n-attr="aria-label:dom.mainNavLabel">
+            <button class="nav-link active" id="journey-link" data-i18n="dom.journeyLink">时间之旅</button
+            ><button class="nav-link" data-dialog="about" data-i18n="dom.aboutLink">关于此刻</button>
           </nav>
           <span class="header-divider"></span
           ><button
             class="sound-button"
             id="sound-toggle"
             aria-label="开启配乐"
+            data-i18n-attr="aria-label:dom.soundLabel"
             aria-pressed="false"
           >
             <span class="sound-bars" aria-hidden="true"
               ><i></i><i></i><i></i><i></i></span
-            ><span class="sound-text">开启配乐</span>
+            ><span class="sound-text" data-i18n="dom.soundText">开启配乐</span>
           </button>
+          <button class="lang-toggle" type="button" aria-label="切换语言">EN</button>
         </div>
       </header>
       <main id="main">
-        <section class="hero" aria-label="你的时间之旅">
+        <section class="hero" aria-label="你的时间之旅" data-i18n-attr="aria-label:dom.heroLabel">
           <div id="intro-copy">
-            <div class="film-mark">
+            <div class="film-mark" data-i18n="dom.filmMark" data-i18n-mode="first">
               <svg
                 viewBox="0 0 48 48"
                 fill="none"
@@ -216,7 +229,7 @@
                   fill="currentColor"
                   stroke="none"
                 /></svg
-              >此刻 <span>MOMENT</span>
+              >此刻 <span data-i18n="dom.filmMarkEn">MOMENT</span>
             </div>
             <div class="film-tools">
               <button
@@ -224,21 +237,23 @@
                 disabled
                 aria-pressed="false"
                 aria-label="开启配乐"
+                data-i18n-attr="aria-label:dom.filmAudioLabel"
               >
                 <svg viewBox="0 0 32 24" aria-hidden="true">
                   <path
                     d="M2 10v4M7.5 7v10M13 2v20M18.5 6v12M24 4v16M29.5 9v6"
                   /></svg
-                ><span>开启配乐</span>
+                ><span data-i18n="dom.filmAudio">开启配乐</span>
               </button>
-              <button id="film-full" aria-label="全屏观看">
+              <button id="film-full" aria-label="全屏观看" data-i18n-attr="aria-label:dom.filmFullLabel">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 9V3H9M15 3h6v6M21 15v6h-6M9 21H3v-6" />
                 </svg>
               </button>
+              <button class="lang-toggle" type="button" aria-label="切换语言">EN</button>
             </div>
             <div class="title-sequence">
-              <h1>时间之旅</h1>
+              <h1 data-i18n="dom.heroTitle">时间之旅</h1>
               <p>A JOURNEY THROUGH TIME</p>
               <button id="start-btn" disabled>
                 <span class="play-symbol"
@@ -246,10 +261,10 @@
                     <path
                       d="M6 3.3Q6 1.6 7.6 2.6L22 11Q23.6 12 22 13L7.6 21.4Q6 22.4 6 20.7Z"
                     /></svg></span
-                ><span id="play-text">开启旅程</span>
+                ><span id="play-text" data-i18n="dom.playText">开启旅程</span>
               </button>
             </div>
-            <div class="earth-time">
+            <div class="earth-time" data-i18n="dom.earthTime" data-i18n-mode="first">
               <span class="live-light"></span>地球时间
               <time id="local-time"></time>
             </div>
@@ -257,12 +272,13 @@
               <button
                 id="film-pause"
                 aria-label="暂停画面"
+                data-i18n-attr="aria-label:dom.filmPauseLabel"
                 aria-pressed="false"
               >
                 <svg viewBox="0 0 18 18" aria-hidden="true">
                   <path d="M5 2v14M13 2v14" />
                 </svg></button
-              ><button data-dialog="about" aria-label="关于此刻">
+              ><button data-dialog="about" aria-label="关于此刻" data-i18n-attr="aria-label:dom.aboutButtonLabel">
                 <svg viewBox="0 0 22 22" aria-hidden="true">
                   <circle cx="11" cy="11" r="9" />
                   <path d="M11 9v7M11 5.5v1.8" />
@@ -271,7 +287,7 @@
             </div>
           </div>
           <div class="hero-copy step-copy" id="step-copy" hidden>
-            <div class="step-counter" id="step-counter">
+            <div class="step-counter" id="step-counter" data-i18n="dom.stepCounter">
               01 / 05 · 认识你的时间
             </div>
             <p class="eyebrow" id="step-eyebrow">
@@ -281,41 +297,41 @@
             <p class="step-description" id="step-description"></p>
             <div class="controls" id="controls"></div>
             <div class="step-actions">
-              <button class="primary" id="next-btn">
+              <button class="primary" id="next-btn" data-i18n="dom.nextButton" data-i18n-mode="first">
                 继续探索 <span class="arrow" aria-hidden="true">→</span></button
-              ><button class="back" id="back-btn">← 上一步</button>
+              ><button class="back" id="back-btn" data-i18n="dom.backButton">← 上一步</button>
             </div>
             <p class="live-note" id="live-note" aria-live="polite"></p>
           </div>
           <div class="hero-copy step-copy result-copy" id="result-copy" hidden>
             <p class="eyebrow">YOUR TIME, YOUR UNIVERSE</p>
-            <h2 tabindex="-1" id="result-title">
+            <h2 tabindex="-1" id="result-title" data-i18n="dom.resultTitle" data-i18n-mode="html">
               余下的时间里，<br />还有属于你的星光。
             </h2>
             <div class="result-number">
-              <span id="free-weeks">351</span><small>周的自由</small>
+              <span id="free-weeks">351</span><small data-i18n="dom.weeksOfFreedom">周的自由</small>
             </div>
             <p class="result-meaning" id="result-meaning"></p>
-            <p class="result-invitation">
+            <p class="result-invitation" data-i18n="dom.resultInvitation" data-i18n-mode="html">
               留给一次远行、一个拥抱，<br />一件一直想做，还没开始的事。
             </p>
             <div class="reclaim">
               <div class="reclaim-top">
-                <span id="reclaim-label">每天少刷 1 小时屏幕，会怎样？</span
-                ><button class="reclaim-button" id="reclaim-btn">
+                <span id="reclaim-label" data-i18n="dom.reclaimLabel">每天少刷 1 小时屏幕，会怎样？</span
+                ><button class="reclaim-button" id="reclaim-btn" data-i18n="dom.reclaimButton">
                   看看可能性 ↗
                 </button>
               </div>
               <p class="reclaim-note" id="reclaim-note"></p>
             </div>
             <div class="result-actions">
-              <button id="details-btn">
+              <button id="details-btn" data-i18n="dom.detailsButton" data-i18n-mode="first">
                 展开时间星图 <span aria-hidden="true">↗</span>
               </button>
-              <button class="primary" id="save-btn">
+              <button class="primary" id="save-btn" data-i18n="dom.saveButton" data-i18n-mode="first">
                 收藏这份此刻
                 <span class="arrow" aria-hidden="true">↓</span></button
-              ><button class="back" id="edit-btn">↺ 调整我的时间</button>
+              ><button class="back" id="edit-btn" data-i18n="dom.editButton">↺ 调整我的时间</button>
             </div>
             <p class="save-message" id="save-message" role="status"></p>
           </div>
@@ -326,6 +342,7 @@
               tabindex="0"
               role="region"
               aria-label="交互式三维时间雕塑。拖动或方向键旋转，加减键缩放。"
+          data-i18n-attr="aria-label:dom.sceneHitareaLabel"
             >
               <span class="scene-corner corner-tl"></span
               ><span class="scene-corner corner-br"></span>
@@ -334,9 +351,9 @@
               SINGULARITY / 001<br />NO TWO MOMENTS ARE ALIKE
             </div>
             <div class="orbital-caption">
-              <span class="scene-name" id="scene-name">时间奇点</span
+              <span class="scene-name" id="scene-name" data-i18n="dom.sceneName">时间奇点</span
               ><span class="scene-en" id="scene-en">THE SHAPE OF A MOMENT</span>
-              <p class="orbit-note" id="orbit-note">
+              <p class="orbit-note" id="orbit-note" data-i18n="dom.orbitNote">
                 在有限的生命里，拥有无限的感受。
               </p>
             </div>
@@ -344,12 +361,14 @@
           <div class="map-container" id="map-container" hidden>
             <div class="map-head">
               <span
+                data-i18n="dom.mapHead"
+                data-i18n-mode="first"
                 >一生的星图
                 <span style="color: #81919a">/ LIFE IN WEEKS</span></span
               >
-              <div class="map-toggle" role="group" aria-label="星图视图">
-                <button id="grid-view" aria-pressed="false">时间方阵</button
-                ><button class="active" id="orbit-view" aria-pressed="true">
+              <div class="map-toggle" role="group" aria-label="星图视图" data-i18n-attr="aria-label:dom.mapToggleLabel">
+                <button id="grid-view" aria-pressed="false" data-i18n="dom.gridView">时间方阵</button
+                ><button class="active" id="orbit-view" aria-pressed="true" data-i18n="dom.orbitView">
                   命运星云
                 </button>
               </div>
@@ -360,24 +379,26 @@
               tabindex="0"
               role="region"
               aria-label="交互式三维生命星图。拖动或方向键旋转，加减键缩放；也可使用下方分类按钮选择星云。"
+          data-i18n-attr="aria-label:dom.resultHitareaLabel"
             ></div>
             <div class="map-axis">
-              <span>诞生 · 0</span><span>每颗晶体，是生命的一周</span
-              ><span id="map-end">82 · 岁</span>
+              <span data-i18n="dom.mapAxisStart">诞生 · 0</span><span data-i18n="dom.mapAxisMiddle">每颗晶体，是生命的一周</span
+              ><span id="map-end" data-i18n="dom.mapEnd">82 · 岁</span>
             </div>
             <div
               class="map-legend"
               id="map-legend"
               aria-label="查看时间分类"
+              data-i18n-attr="aria-label:dom.mapLegendLabel"
             ></div>
             <p class="map-detail" id="map-detail" aria-live="polite"></p>
           </div>
         </section>
-        <section class="life-strip" id="life-strip" aria-label="生命时间视角">
+        <section class="life-strip" id="life-strip" aria-label="生命时间视角" data-i18n-attr="aria-label:dom.lifeStripLabel">
           <div class="life-number">
-            <strong id="total-weeks">4,264</strong><span>周</span>
+            <strong id="total-weeks">4,264</strong><span data-i18n="dom.week">周</span>
           </div>
-          <div class="life-strip-text" id="strip-text">
+          <div class="life-strip-text" id="strip-text" data-i18n="dom.stripText" data-i18n-mode="html">
             如果一生是 82 年，这就是全部。<small
               >不是为了倒数，而是为了让每一刻都有回响。</small
             >
@@ -387,77 +408,77 @@
             ><span class="line-end">THE POSSIBILITY</span>
           </div>
         </section>
-        <section class="journey" aria-label="探索的五个章节">
+        <section class="journey" aria-label="探索的五个章节" data-i18n-attr="aria-label:dom.journeyLabel">
           <div class="section-label">
             <span
               ><i class="tiny-line"></i
-              ><span id="journey-caption">五个维度，慢慢走近自己</span></span
+              ><span id="journey-caption" data-i18n="dom.journeyCaption">五个维度，慢慢走近自己</span></span
             ><span id="journey-meta">THE JOURNEY INWARD</span>
           </div>
           <div class="journey-cards" id="journey-cards"></div>
         </section>
       </main>
       <footer class="footer">
-        <p class="footer-quote">这一次，不是计算人生，而是穿过它。</p>
+        <p class="footer-quote" data-i18n="dom.footerQuote">这一次，不是计算人生，而是穿过它。</p>
         <div class="footer-right">
-          <button class="pause-button" id="motion-toggle" aria-pressed="false">
+          <button class="pause-button" id="motion-toggle" aria-pressed="false" data-i18n="dom.motionToggle">
             暂停星轨</button
-          ><button class="text-button" data-dialog="method">计算与隐私</button
+          ><button class="text-button" data-dialog="method" data-i18n="dom.methodLink">计算与隐私</button
           ><span>MADE FOR THIS MOMENT</span>
         </div>
       </footer>
     </div>
     <div class="space-controls">
-      <span class="drag-hint"><i>✧</i> 拖动探索 <span> / </span> 滚轮靠近</span>
+      <span class="drag-hint" data-i18n="dom.dragHint" data-i18n-mode="html"><i>✧</i> 拖动探索 <span> / </span> 滚轮靠近</span>
       <div class="camera-controls">
-        <button id="scene-pause" aria-label="暂停宇宙" aria-pressed="false">
+        <button id="scene-pause" aria-label="暂停宇宙" aria-pressed="false" data-i18n-attr="aria-label:dom.scenePauseLabel">
           Ⅱ
         </button>
-        <button id="zoom-out" aria-label="拉远镜头">−</button
-        ><button id="reset-camera" aria-label="重置镜头">◎</button
-        ><button id="zoom-in" aria-label="靠近镜头">+</button>
+        <button id="zoom-out" aria-label="拉远镜头" data-i18n-attr="aria-label:dom.zoomOutLabel">−</button
+        ><button id="reset-camera" aria-label="重置镜头" data-i18n-attr="aria-label:dom.resetCameraLabel">◎</button
+        ><button id="zoom-in" aria-label="靠近镜头" data-i18n-attr="aria-label:dom.zoomInLabel">+</button>
       </div>
-      <button id="immersion-btn" aria-pressed="false">
+      <button id="immersion-btn" aria-pressed="false" data-i18n="dom.immersionButton" data-i18n-mode="first">
         沉浸模式 <span>⤢</span>
       </button>
     </div>
     <dialog id="about-dialog" aria-labelledby="about-title">
-      <button class="close-dialog" aria-label="关闭">×</button>
+      <button class="close-dialog" aria-label="关闭" data-i18n-attr="aria-label:dom.closeDialog">×</button>
       <div class="dialog-kicker">A NOTE FROM MOMENT</div>
-      <h2 id="about-title">宇宙很大，<br />你的此刻也很重要。</h2>
-      <p>
+      <h2 id="about-title" data-i18n="dom.aboutTitle" data-i18n-mode="html">宇宙很大，<br />你的此刻也很重要。</h2>
+      <p data-i18n="dom.aboutP1" data-i18n-mode="html">
         此刻是一场关于时间与自己的温柔对话。我们把一生想象成一片星空，每一点光，都是你生命里的一周。
       </p>
-      <p>
+      <p data-i18n="dom.aboutP2" data-i18n-mode="html">
         睡眠不是浪费，工作不只有消耗，日常也可以充满爱。<strong>这不是一张效率考卷，也不是对人生的预言。</strong>它只是一个新的视角，帮助你为在乎的事，留一点空间。
       </p>
-      <p>
+      <p data-i18n="dom.aboutP3" data-i18n-mode="html">
         画面由实时光影、程序化地形与粒子生成，声音由浏览器实时合成。这是关于时间的艺术想象，并非天文观测。
       </p>
-      <p>慢慢来。你不需要拥有完美的人生，才能认真地度过今天。</p>
-      <button class="primary dialog-done">
+      <p data-i18n="dom.aboutP4" data-i18n-mode="html">慢慢来。你不需要拥有完美的人生，才能认真地度过今天。</p>
+      <button class="primary dialog-done" data-i18n="dom.aboutDone" data-i18n-mode="first">
         回到我的此刻 <span aria-hidden="true">↗</span>
       </button>
     </dialog>
     <dialog id="method-dialog" aria-labelledby="method-title">
-      <button class="close-dialog" aria-label="关闭">×</button>
+      <button class="close-dialog" aria-label="关闭" data-i18n-attr="aria-label:dom.closeDialog">×</button>
       <div class="dialog-kicker">TRANSPARENT BY DESIGN</div>
-      <h2 id="method-title">一个视角，<br />不是人生的标准答案。</h2>
-      <p>
+      <h2 id="method-title" data-i18n="dom.methodTitle" data-i18n-mode="html">一个视角，<br />不是人生的标准答案。</h2>
+      <p data-i18n="dom.methodP1" data-i18n-mode="html">
         我们用每年 52 周估算一生。已走过的周数 = 年龄 ×
         52；未来的周数，按照你输入的每日睡眠、工作、日常和刷屏时长占 24
         小时的比例分配。其余称为「自由时间」。工作时长请填全年平均值（例如工作日
         8 小时，折合每天约 5.7 小时）。各类别不重叠，每天合计不超过 24 小时。
       </p>
-      <p>
+      <p data-i18n="dom.methodP2" data-i18n-mode="html">
         预期人生跨度由你设定，<strong>不是健康或寿命预测</strong>。真实人生会变化，陪伴、休息和工作也都有自己的价值。周数取整，因此年份仅为近似值。
       </p>
-      <p>
+      <p data-i18n="dom.methodP3" data-i18n-mode="html">
         <strong>你的输入不会上传或保存。</strong
         >刷新页面即会重置；收藏按钮只会在你的设备上下载一张星图。Three.js
         与所有视觉资源均随页面本地加载，无需外部 3D 服务。
       </p>
-      <button class="primary dialog-done">
+      <button class="primary dialog-done" data-i18n="dom.methodDone" data-i18n-mode="first">
         明白了 <span aria-hidden="true">✓</span>
       </button>
     </dialog>

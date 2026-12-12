@@ -1,12 +1,6 @@
 import { score } from "./score.js";
+import { t, table } from "./i18n.js";
 const $ = (id) => document.getElementById(id);
-const guide = [
-  "拨动日光，找到你的年龄",
-  "移动月亮，决定梦的长度",
-  "推动夕阳，让城市亮起",
-  "拨动雨幕，点亮窗后的灯",
-  "移动暗影，看看光被遮住多少",
-];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 // One continuous gesture: scrub the sky directly or turn the graduated ring.
 // The draft lives in the instrument; the journey only changes on departure.
@@ -75,10 +69,10 @@ export class Instrument {
     const input = (id, label, v, min, max, step, unit) =>
       `<label data-id="${id}"><span>${label}</span><input id="answer-${id}" type="number" inputmode="${step === 1 ? "numeric" : "decimal"}" aria-label="${label}" step="${step}" value="${v}" min="${min}" max="${max}"><span>${unit}</span></label>`;
     $("voyage-answers").innerHTML =
-      `<div class="readout">${i ? input("hours", "每天", Math.min(this.maxHours, vals[["sleep", "work", "chores", "screen"][i - 1]]), 0, this.maxHours, 0.5, "小时") : input("age", "此刻", vals.age, 1, 99, 1, "岁") + "<i>／</i>" + input("life", "想象一生", vals.life, 2, 100, 1, "年")}</div>
- <div class="instrument"><button id="dial-minus" aria-label="减少时间">−</button><div id="time-dial" role="slider" tabindex="0" aria-describedby="answer-hint"><canvas aria-hidden="true"></canvas></div><button id="dial-plus" aria-label="增加时间">＋</button></div>
+      `<div class="readout">${i ? input("hours", t("instrument.labelHours"), Math.min(this.maxHours, vals[["sleep", "work", "chores", "screen"][i - 1]]), 0, this.maxHours, 0.5, t("instrument.unitHours")) : input("age", t("instrument.labelAge"), vals.age, 1, 99, 1, t("instrument.unitYears")) + "<i>／</i>" + input("life", t("instrument.labelLife"), vals.life, 2, 100, 1, t("instrument.unitYears"))}</div>
+ <div class="instrument"><button id="dial-minus" aria-label="${t("instrument.dialMinusLabel")}">−</button><div id="time-dial" role="slider" tabindex="0" aria-describedby="answer-hint"><canvas aria-hidden="true"></canvas></div><button id="dial-plus" aria-label="${t("instrument.dialPlusLabel")}">＋</button></div>
  <div id="answer-hint"></div>
- <button id="origin-depart" class="release"><span>穿越时间</span><b aria-hidden="true">⟶</b></button>`;
+ <button id="origin-depart" class="release"><span>${t("instrument.depart")}</span><b aria-hidden="true">⟶</b></button>`;
     this.el = $("time-dial");
     this.canvas = this.el.querySelector("canvas");
     this.el.onpointerdown = (e) => this.begin(e, false);
@@ -112,6 +106,27 @@ export class Instrument {
     this.resize?.disconnect();
     this.resize = new ResizeObserver(() => this.paint());
     this.resize.observe(this.el);
+    this.refresh(false);
+  }
+  // Relabel the mounted instrument without rebuilding inputs or losing values.
+  localize() {
+    if (!this.el || !$("voyage-answers")) return;
+    const pairs = {
+      hours: ["instrument.labelHours", "instrument.unitHours"],
+      age: ["instrument.labelAge", "instrument.unitYears"],
+      life: ["instrument.labelLife", "instrument.unitYears"],
+    };
+    for (const label of $("voyage-answers").querySelectorAll("label")) {
+      const pair = pairs[label.dataset.id];
+      if (!pair) continue;
+      const spans = label.querySelectorAll("span");
+      spans[0].textContent = t(pair[0]);
+      spans[1].textContent = t(pair[1]);
+      label.querySelector("input").setAttribute("aria-label", t(pair[0]));
+    }
+    $("dial-minus").setAttribute("aria-label", t("instrument.dialMinusLabel"));
+    $("dial-plus").setAttribute("aria-label", t("instrument.dialPlusLabel"));
+    $("origin-depart").querySelector("span").textContent = t("instrument.depart");
     this.refresh(false);
   }
   get input() {
@@ -164,7 +179,7 @@ export class Instrument {
         this.j.universe.setAnswerCharge(charge);
         const cue = $("launch-cue");
         cue.hidden = charge < 0.03;
-        cue.textContent = charge === 1 ? "松开，穿越时间" : "向上推开光幕";
+        cue.textContent = charge === 1 ? t("instrument.liftReady") : t("instrument.liftCue");
         cue.style.setProperty("--progress", `${charge * 360}deg`);
         $("expedition").classList.toggle("lifting", charge > 0.25);
         return;
@@ -203,7 +218,7 @@ export class Instrument {
     for (const label of $("voyage-answers").querySelectorAll("label"))
       label.classList.toggle("dial-active", label.dataset.id === this.field);
     const value = +el.value;
-    const unit = this.i ? "小时" : "年";
+    const unit = t(this.i ? "instrument.unitAriaHours" : "instrument.unitAriaYears");
     const name = el.getAttribute("aria-label");
     for (const [key, val] of Object.entries({
       label: name,
@@ -224,15 +239,22 @@ export class Instrument {
     $("dial-plus").disabled = value >= +el.max;
     $("voyage-validation").textContent = "";
     const hint = $("answer-hint");
-    const contextual = this.field === "life" ? "调整一生的跨度" : guide[this.i];
+    const contextual =
+      this.field === "life"
+        ? t("instrument.contextualLife")
+        : table("instrument.guide")[this.i];
     hint.textContent =
       this.i && this.maxHours === 0
-        ? "这一天已分配完 · 可以用 0 继续，也可以回溯"
+        ? t("instrument.hintExhausted")
         : this.touched
           ? this.i
-            ? `剩余 ${Math.max(0, this.maxHours - value)} 小时 · 在天空上滑启程 ↑`
-            : `从今天向前，还有 ${Math.max(0, $("answer-life").value - $("answer-age").value)} 年 · 在天空上滑启程 ↑`
-          : `↢  左右滑动，${contextual}  ↣`;
+            ? t("instrument.hintHours", {
+                left: Math.max(0, this.maxHours - value),
+              })
+            : t("instrument.hintYears", {
+                left: Math.max(0, $("answer-life").value - $("answer-age").value),
+              })
+          : t("instrument.hintGuide", { context: contextual });
     hint.classList.toggle("guiding", !this.touched);
     this.paint();
   }
@@ -286,8 +308,7 @@ export class Instrument {
     this.cancelLift();
     if (!this.i) this.j.submitOrigin();
     else if (this.input.value === "")
-      $("voyage-validation").textContent =
-        "先写下每天的时长，或拨动上方的刻度。";
+      $("voyage-validation").textContent = t("instrument.emptyValidation");
     else this.j.submit(+this.input.value);
   }
 }

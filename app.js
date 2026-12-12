@@ -1,6 +1,9 @@
 import { score } from "./score.js";
 import { Universe } from "./universe.js";
 import { Expedition } from "./expedition.js";
+import { t, table, initI18n, onLocaleChange } from "./i18n.js";
+
+initI18n();
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,135 +28,25 @@ const icons = [
   `<path d="M12 3 14 10l7 2-7 2-2 7-2-7-7-2 7-2Z"/>`,
   `<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 6h4M11 18h2"/>`,
 ];
-const chapters = [
-  {
-    name: "生命的轮廓",
-    sub: "从此刻，望向一生",
-    en: "A LIFE IN ORBIT",
-    title: "你走过了多少岁月，<br>又期待多远的未来？",
-    desc: "每个人的生命，都有自己的轨迹。先给时间一个轮廓，不必精确，凭你的感受就好。",
-    fields: ["age", "life"],
-    note: "这里的终点只是一种想象，不是预言。",
-  },
-  {
-    name: "梦的海洋",
-    sub: "把时间，留给好梦",
-    en: "THE SEA OF DREAMS",
-    title: "每天有多久，<br>你安心地沉入梦乡？",
-    desc: "闭上眼，世界安静下来。睡眠不是失去的时间，而是身体与心灵重新生长的地方。",
-    fields: ["sleep"],
-    note: "休息也在好好生活，不需要为它感到抱歉。",
-  },
-  {
-    name: "日常的引力",
-    sub: "在奔忙里，找到平衡",
-    en: "THE GRAVITY OF EVERYDAY",
-    title: "工作与学习，<br>占据了你多少日常？",
-    desc: "工作、学习、通勤，也让生命有了重量。想一想，把周末和假期算在内，平均每天是多少？",
-    fields: ["work"],
-    note: "填入全年平均时长，而不是最忙碌的一天。",
-  },
-  {
-    name: "生活的微光",
-    sub: "小事，也构成了人生",
-    en: "THE BEAUTY IN BETWEEN",
-    title: "那些平凡的小事，<br>分走了多少时光？",
-    desc: "吃饭、洗漱、家务、买一束花。在维持生活的小事里，也藏着值得被看见的微光。",
-    fields: ["chores"],
-    note: "只计算与其他类别不重叠的时间。",
-  },
-  {
-    name: "注意力的远方",
-    sub: "让目光，回到所爱",
-    en: "WHERE ATTENTION GOES",
-    title: "有多少时间，<br>不知不觉滑过了屏幕？",
-    desc: "不是所有屏幕时间都需要改变。只算那些无意识的滑动，那些放下手机后，记不清看了什么的时刻。",
-    fields: ["screen"],
-    note: "不必评判过去，只是重新选择接下来。",
-  },
-];
+let chapters = table("chapters");
 const fields = {
-  age: { label: "此刻的年龄", min: 1, max: 99, step: 1, unit: "岁" },
-  life: {
-    label: "想象中的人生跨度",
-    min: 2,
-    max: 100,
-    step: 1,
-    unit: "岁",
-  },
-  sleep: {
-    label: "平均每天的睡眠",
-    min: 0,
-    max: 12,
-    step: 0.5,
-    unit: "小时 / 天",
-  },
-  work: {
-    label: "工作、学习与通勤",
-    min: 0,
-    max: 16,
-    step: 0.5,
-    unit: "小时 / 天",
-  },
-  chores: {
-    label: "三餐、家务与生活琐事",
-    min: 0,
-    max: 10,
-    step: 0.5,
-    unit: "小时 / 天",
-  },
-  screen: {
-    label: "无意识的屏幕时间",
-    min: 0,
-    max: 12,
-    step: 0.5,
-    unit: "小时 / 天",
-  },
+  age: { min: 1, max: 99, step: 1 },
+  life: { min: 2, max: 100, step: 1 },
+  sleep: { min: 0, max: 12, step: 0.5 },
+  work: { min: 0, max: 16, step: 0.5 },
+  chores: { min: 0, max: 10, step: 0.5 },
+  screen: { min: 0, max: 12, step: 0.5 },
 };
-const categories = [
-  {
-    key: "past",
-    name: "已走过",
-    color: "#536574",
-    desc: "那些已经走过的日子，构成了现在独一无二的你。",
-  },
-  {
-    key: "sleep",
-    name: "好梦",
-    color: "#709cae",
-    desc: "让身心恢复的潮汐。睡眠不是浪费，而是继续发光的能量。",
-  },
-  {
-    key: "work",
-    name: "工作学习",
-    color: "#a5927b",
-    desc: "责任、成长与创造的时间。这里也可以有成就感与热爱。",
-  },
-  {
-    key: "chores",
-    name: "日常生活",
-    color: "#929d87",
-    desc: "柴米油盐，也值得认真对待。生活的意义不只在远方。",
-  },
-  {
-    key: "screen",
-    name: "无意识刷屏",
-    color: "#9b7e91",
-    desc: "没有对错。如果愿意，一小部分注意力可以回到你更在乎的地方。",
-  },
-  {
-    key: "free",
-    name: "自由时间",
-    color: "#e3ae7e",
-    desc: "尚未被安排的时间，留给热爱、陪伴，或什么也不做。",
-  },
-];
-$("journey-cards").innerHTML = chapters
-  .map(
-    (s, i) =>
-      `<button class="journey-card" data-step="${i}" aria-label="第 ${i + 1} 章：${s.name}"><div class="card-top"><span class="card-num">0${i + 1}</span><h3 class="card-title">${s.name}</h3><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">${icons[i]}</svg></div><p class="card-sub">${s.sub}</p></button>`,
-  )
-  .join("");
+let categories = table("categories");
+function renderJourneyCards() {
+  $("journey-cards").innerHTML = chapters
+    .map(
+      (s, i) =>
+        `<button class="journey-card" data-step="${i}" aria-label="${t("app.chapterAria", { n: i + 1, name: s.name })}"><div class="card-top"><span class="card-num">0${i + 1}</span><h3 class="card-title">${s.name}</h3><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">${icons[i]}</svg></div><p class="card-sub">${s.sub}</p></button>`,
+    )
+    .join("");
+}
+renderJourneyCards();
 function rangeMax(key) {
   if (key === "age") return state.life - 1;
   if (key === "life") return 100;
@@ -205,15 +98,14 @@ function distribution() {
   return { total, values: [past, ...values] };
 }
 let universe, expedition;
-function updateShared() {
+function updateShared(sync = true) {
   const d = distribution();
   $("total-weeks").textContent = fmt(d.total);
   document
     .querySelector(".life-strip-line")
     .style.setProperty("--lived", `${(state.age / state.life) * 100}%`);
-  $("strip-text").innerHTML =
-    `如果一生是 ${state.life} 年，这就是全部。<small>不是为了倒数，而是为了让每一刻都有回响。</small>`;
-  universe?.sync();
+  $("strip-text").innerHTML = t("app.stripText", { life: state.life });
+  if (sync) universe?.sync();
   document.querySelectorAll(".journey-card").forEach((b, i) => {
     b.classList.toggle("active", state.mode === "step" && i === state.step);
     b.classList.toggle(
@@ -240,8 +132,8 @@ function showMode(mode) {
   $("map-container").hidden = mode !== "result";
   $("journey-caption").textContent =
     mode === "result"
-      ? "生命不只有一种走法，你随时可以重新选择。"
-      : "五个维度，慢慢走近自己";
+      ? t("app.journeyCaptionResult")
+      : t("dom.journeyCaption");
   $("journey-meta").textContent =
     mode === "result" ? "YOUR LIFE IS STILL UNFOLDING" : "THE JOURNEY INWARD";
   updateShared();
@@ -290,27 +182,38 @@ function switchFinale(view) {
 }
 $("details-btn").addEventListener("click", () => switchFinale("orbit"));
 $("film-return").addEventListener("click", () => switchFinale("film"));
-function updateResult() {
+function updateResult(sync = true) {
   const d = distribution(),
     free = d.values[5];
   $("free-weeks").textContent = fmt(free);
-  $("result-meaning").innerHTML =
-    `约 ${(free / 52).toFixed(1)} 年，或每天 ${dailyFree().toFixed(1)} 小时。<br>这不是倒计时，是还可以创造的可能。`;
+  $("result-meaning").innerHTML = t("app.resultMeaning", {
+    years: (free / 52).toFixed(1),
+    hours: dailyFree().toFixed(1),
+  });
   $("reclaim-note").textContent = state.reclaimed
-    ? `你已把每天 ${state.reclaimed} 小时还给自己。小小的改变，也会积成一片星光。`
-    : `在未来的 ${state.life - state.age} 年里，每天 ${Math.min(1, state.screen)} 小时，约能找回 ${fmt(Math.round(((state.life - state.age) * 52 * Math.min(1, state.screen)) / 24))} 周。`;
+    ? t("app.reclaimNoteDone", { hours: state.reclaimed })
+    : t("app.reclaimNoteFuture", {
+        years: state.life - state.age,
+        hours: Math.min(1, state.screen),
+        weeks: fmt(
+          Math.round(
+            ((state.life - state.age) * 52 * Math.min(1, state.screen)) / 24,
+          ),
+        ),
+      });
   $("reclaim-label").textContent =
     state.screen > 0
-      ? `每天少刷 ${Math.min(1, state.screen)} 小时屏幕，会怎样？`
-      : "注意力，已经回到你的手里。";
+      ? t("app.reclaimLabel", { hours: Math.min(1, state.screen) })
+      : t("app.reclaimLabelDone");
   $("reclaim-btn").disabled = state.screen <= 0;
-  $("reclaim-btn").textContent =
-    state.screen > 0 ? "看看可能性 ↗" : "已全部找回 ✓";
-  $("map-end").textContent = `${state.life} · 岁`;
+  $("reclaim-btn").textContent = t(
+    state.screen > 0 ? "app.reclaimButton" : "app.reclaimButtonDone",
+  );
+  $("map-end").textContent = t("app.mapEnd", { life: state.life });
   $("map-legend").innerHTML = categories
     .map(
       (c, i) =>
-        `<button class="legend-button" data-category="${i}" aria-pressed="${state.selected === i}" aria-label="${c.name}：${fmt(d.values[i])} 周"><i style="background:${c.color}"></i><span>${c.name}</span><strong>${fmt(d.values[i])} 周</strong></button>`,
+        `<button class="legend-button" data-category="${i}" aria-pressed="${state.selected === i}" aria-label="${t("app.legendAria", { name: c.name, weeks: fmt(d.values[i]) })}"><i style="background:${c.color}"></i><span>${c.name}</span><strong>${t("app.legendWeeks", { weeks: fmt(d.values[i]) })}</strong></button>`,
     )
     .join("");
   $("map-legend")
@@ -324,10 +227,10 @@ function updateResult() {
     );
   $("map-detail").textContent =
     state.selected === null
-      ? "悬停探索每一周 · 单击锁定 · 双击靠近 · 拖动旋转 · 滚轮缩放"
+      ? t("app.mapDetailHint")
       : categories[state.selected].desc;
-  updateShared();
-  universe?.sync();
+  updateShared(sync);
+  if (sync) universe?.sync();
 }
 $("start-btn").addEventListener("click", () => expedition.begin());
 $("next-btn").addEventListener("click", () =>
@@ -346,9 +249,9 @@ document
   );
 function goHome() {
   state.view = "orbit";
-  $("orbit-note").textContent = "每一个此刻，都是一个小小的宇宙。";
+  $("orbit-note").textContent = t("app.orbitNoteHome");
   showMode("intro");
-  $("play-text").textContent = "开启旅程";
+  $("play-text").textContent = t("dom.playText");
   $("start-btn").focus({ preventScroll: true });
   scrollToHero();
 }
@@ -395,28 +298,39 @@ async function toggleAudio() {
     await score.enable(!soundOn);
     soundOn = score.enabled;
     $("sound-toggle").setAttribute("aria-pressed", String(soundOn));
-    $("sound-toggle").setAttribute(
-      "aria-label",
-      soundOn ? "关闭配乐" : "开启配乐",
-    );
-    document.querySelector(".sound-text").textContent = soundOn
-      ? "配乐已开启"
-      : "开启配乐";
+    syncSoundText();
   } catch {
-    document.querySelector(".sound-text").textContent = "声音暂不可用";
+    document.querySelector(".sound-text").textContent = t(
+      "app.soundUnavailable",
+    );
   }
+}
+function syncSoundText() {
+  $("sound-toggle").setAttribute(
+    "aria-label",
+    t(soundOn ? "app.soundOnLabel" : "app.soundOffLabel"),
+  );
+  document.querySelector(".sound-text").textContent = t(
+    soundOn ? "app.soundOnText" : "app.soundOffText",
+  );
 }
 $("sound-toggle").addEventListener("click", toggleAudio);
 function syncMotion() {
-  $("motion-toggle").textContent = state.paused ? "播放宇宙" : "暂停宇宙";
+  $("motion-toggle").textContent = t(
+    state.paused ? "app.playUniverse" : "app.pauseUniverse",
+  );
   $("motion-toggle").setAttribute("aria-pressed", String(state.paused));
-  $("scene-pause").textContent = state.paused ? "▷" : "Ⅱ";
+  $("scene-pause").textContent = t(
+    state.paused ? "app.playScene" : "app.pauseScene",
+  );
   $("scene-pause").setAttribute(
     "aria-label",
-    state.paused ? "播放宇宙" : "暂停宇宙",
+    t(state.paused ? "app.playUniverse" : "app.pauseUniverse"),
   );
   $("scene-pause").setAttribute("aria-pressed", String(state.paused));
-  $("immersive-pause").textContent = state.paused ? "播放宇宙" : "暂停宇宙";
+  $("immersive-pause").textContent = t(
+    state.paused ? "app.playUniverse" : "app.pauseUniverse",
+  );
   $("immersive-pause").setAttribute("aria-pressed", String(state.paused));
 }
 $("motion-toggle").addEventListener("click", () => {
@@ -441,17 +355,20 @@ $("save-btn").addEventListener("click", () => {
   c.fillRect(0, 0, 1200, 1600);
   c.fillStyle = "#dda478";
   c.font = "24px sans-serif";
-  c.fillText("此刻  /  M O M E N T", 90, 105);
+  c.fillText(t("app.saveBrand"), 90, 105);
   c.fillStyle = "#e9e6df";
   c.font = "44px serif";
-  c.fillText("把时间，还给生命。", 90, 225);
+  c.fillText(t("app.saveHeadline"), 90, 225);
   c.fillStyle = "#dda478";
   c.font = "92px sans-serif";
-  c.fillText(`${fmt(d.values[5])} 周的自由`, 90, 355);
+  c.fillText(t("app.saveFree", { weeks: fmt(d.values[5]) }), 90, 355);
   c.fillStyle = "#92a1aa";
   c.font = "24px sans-serif";
   c.fillText(
-    `约 ${(d.values[5] / 52).toFixed(1)} 年，或每天 ${dailyFree().toFixed(1)} 小时。`,
+    t("app.saveMeaning", {
+      years: (d.values[5] / 52).toFixed(1),
+      hours: dailyFree().toFixed(1),
+    }),
     90,
     415,
   );
@@ -480,30 +397,34 @@ $("save-btn").addEventListener("click", () => {
     c.fillRect(x, y - 13, 9, 9);
     c.fillStyle = "#b5bec2";
     c.font = "20px sans-serif";
-    c.fillText(`${cat.name}  ${fmt(d.values[i])} 周`, x + 23, y);
+    c.fillText(
+      t("app.saveLegend", { name: cat.name, weeks: fmt(d.values[i]) }),
+      x + 23,
+      y,
+    );
   });
   c.fillStyle = "#d5b79b";
   c.font = "27px serif";
-  c.fillText("不必追赶时间。先看见它。", 90, 1480);
+  c.fillText(t("app.saveFooter"), 90, 1480);
   c.fillStyle = "#657983";
   c.font = "17px sans-serif";
   c.fillText(
-    `基于 ${state.age} 岁 / ${state.life} 年的想象 · 每年按 52 周估算，并非人生预测`,
+    t("app.saveBasis", { age: state.age, life: state.life }),
     90,
     1535,
   );
   canvas.toBlob((blob) => {
     if (!blob) {
-      $("save-message").textContent = "暂时无法生成图片，请再试一次。";
+      $("save-message").textContent = t("app.saveError");
       return;
     }
     const url = URL.createObjectURL(blob),
       a = document.createElement("a");
     a.href = url;
-    a.download = "此刻-我的时间星图.png";
+    a.download = t("app.saveFilename");
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    $("save-message").textContent = "星图已生成，愿你把时间留给所爱。";
+    $("save-message").textContent = t("app.saveDone");
   }, "image/png");
 });
 
@@ -515,16 +436,19 @@ function selectCategory(i) {
   state.selected = state.selected === i ? null : i;
   updateResult();
 }
+let renderStatus = null;
 universe = new Universe({
   canvas: $("universe-canvas"),
   getState: () => ({ ...state, distribution: distribution(), categories }),
   onSelect: selectCategory,
   onReady: () => {
     document.body.classList.add("universe-ready");
-    $("render-status").textContent = "TIME TRAVEL IS POSSIBLE";
+    renderStatus = "ready";
+    $("render-status").textContent = t("app.readyStatus");
   },
   onError: () => {
-    $("render-status").textContent = "3D 暂不可用 · 时间之旅仍可继续";
+    renderStatus = "error";
+    $("render-status").textContent = t("app.errorStatus");
     $("scene-fallback").hidden = false;
     document.querySelector(".loading-universe").hidden = true;
     document
@@ -568,7 +492,9 @@ $("immersive-pause").addEventListener("click", () => {
   score.pause(state.paused);
   syncMotion();
   universe.invalidate();
-  $("immersive-pause").textContent = state.paused ? "播放宇宙" : "暂停宇宙";
+  $("immersive-pause").textContent = t(
+    state.paused ? "app.playUniverse" : "app.pauseUniverse",
+  );
 });
 expedition = new Expedition({
   state,
@@ -599,7 +525,7 @@ updateShared();
 $("capture-universe").addEventListener("click", () => {
   const snapshot = universe.capture();
   if (!snapshot) {
-    $("capture-status").textContent = "此刻暂时无法保存，请再试一次。";
+    $("capture-status").textContent = t("app.captureStatusError");
     return;
   }
   const ctx = snapshot.getContext("2d"),
@@ -614,7 +540,7 @@ $("capture-universe").addEventListener("click", () => {
   ctx.fillRect(0, height - 180, 1440, 180);
   ctx.fillStyle = "#e5c4a1";
   ctx.font = "22px serif";
-  ctx.fillText("此刻 · MOMENT", 48, height - 65);
+  ctx.fillText(t("app.captureWatermark"), 48, height - 65);
   ctx.fillStyle = "#aaa5af";
   ctx.font = "9px sans-serif";
   ctx.fillText("THIS MOMENT WILL NEVER HAPPEN AGAIN", 48, height - 40);
@@ -626,10 +552,10 @@ $("capture-universe").addEventListener("click", () => {
     const url = URL.createObjectURL(blob),
       link = document.createElement("a");
     link.href = url;
-    link.download = "此刻-我的三维宇宙.png";
+    link.download = t("app.captureFilename");
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    $("capture-status").textContent = "这一片宇宙，已为你收藏。";
+    $("capture-status").textContent = t("app.captureStatusDone");
   }, "image/png");
 });
 
@@ -645,14 +571,17 @@ function updateClock() {
 updateClock();
 function syncFilmTools() {
   $("film-audio").setAttribute("aria-pressed", String(soundOn));
-  $("film-audio").setAttribute("aria-label", soundOn ? "关闭配乐" : "开启配乐");
-  $("film-audio").querySelector("span").textContent = soundOn
-    ? "配乐开启"
-    : "开启配乐";
+  $("film-audio").setAttribute(
+    "aria-label",
+    t(soundOn ? "app.soundOnLabel" : "app.soundOffLabel"),
+  );
+  $("film-audio").querySelector("span").textContent = t(
+    soundOn ? "app.filmAudioOn" : "app.filmAudioOff",
+  );
   $("film-pause").setAttribute("aria-pressed", String(state.paused));
   $("film-pause").setAttribute(
     "aria-label",
-    state.paused ? "播放画面" : "暂停画面",
+    t(state.paused ? "app.filmPlayLabel" : "app.filmPauseLabel"),
   );
   $("film-pause")
     .querySelector("path")
@@ -679,10 +608,46 @@ $("film-full").addEventListener("click", async () => {
 document.addEventListener("fullscreenchange", () =>
   $("film-full").setAttribute(
     "aria-label",
-    document.fullscreenElement ? "退出全屏" : "全屏观看",
+    t(
+      document.fullscreenElement
+        ? "app.fullscreenExitLabel"
+        : "app.fullscreenLabel",
+    ),
   ),
 );
 
 // Do not accept an opening action until both the instrument and score exist.
 $("start-btn").disabled = false;
 $("film-audio").disabled = false;
+
+// Switching language never restarts the universe, the score or the voyage:
+// declarative DOM copy is applied first, then every live renderer replays.
+onLocaleChange(() => {
+  chapters = table("chapters");
+  categories = table("categories");
+  if (expedition) {
+    expedition.chapters = chapters;
+    expedition.categories = categories;
+  }
+  document.querySelectorAll(".journey-card").forEach((b, i) => {
+    b.setAttribute(
+      "aria-label",
+      t("app.chapterAria", { n: i + 1, name: chapters[i].name }),
+    );
+    b.querySelector(".card-title").textContent = chapters[i].name;
+    b.querySelector(".card-sub").textContent = chapters[i].sub;
+  });
+  updateShared(false);
+  if (state.mode === "result") updateResult(false);
+  syncSoundText();
+  syncMotion();
+  syncFilmTools();
+  if (renderStatus)
+    $("render-status").textContent = t(
+      renderStatus === "error" ? "app.errorStatus" : "app.readyStatus",
+    );
+  for (const id of ["save-message", "capture-status", "voyage-validation"])
+    $(id).textContent = "";
+  universe?.localize();
+  expedition?.localize();
+});

@@ -2,91 +2,12 @@ import { recollections } from "./memory-prints.js";
 import { travelClock } from "./flight-rail.js";
 import { Instrument } from "./instrument.js";
 import { score } from "./score.js";
+import { t, table } from "./i18n.js";
 const $ = (id) => document.getElementById(id);
 const HOURS = ["sleep", "work", "chores", "screen"];
 const fmt = (value) => Math.round(value).toLocaleString("en-US");
-const WORLDS = [
-  {
-    en: "THE FIRST COORDINATE",
-    name: "每一场旅行，都从你开始。",
-    question: "你来到这个世界，已经多少年？",
-    sub: "再想象一下，你愿意用多少年来讲完这一生？",
-    color: "#e6b582",
-    origin: "生命的起点",
-    destination: "此刻的你",
-    assigned: "成为记忆的时间",
-    title: "已经成为你的故事。",
-    narration: [
-      "试着想起，你最早的那段记忆。",
-      "那一年，你眼里的世界是什么样？",
-      "那些日子，带你来到今天。",
-    ],
-  },
-  {
-    en: "WHERE THE WORLD FALLS ASLEEP",
-    name: "在这里，时间随梦境起伏。",
-    question: "每天，你会把几个小时交给梦？",
-    sub: "那些闭上眼睛的夜晚，也在温柔地修复你。",
-    color: "#73b8d8",
-    origin: "每一个深夜",
-    destination: "未来的清晨",
-    assigned: "交给好梦的时间",
-    title: "在梦里，悄悄修复你。",
-    narration: [
-      "循着呼吸，潜入梦的潮汐",
-      "每一夜的安睡，汇成一片时间之海",
-      "醒来的时候，天又亮了。",
-    ],
-  },
-  {
-    en: "THE GRAVITY OF OUR DAYS",
-    name: "我们在日常的引力中前行。",
-    question: "工作、学习和通勤，平均占去多久？",
-    sub: "把周末与假期也算进去。不是最忙的一天，而是你长久的节奏。",
-    color: "#d4a57d",
-    origin: "每一次出门",
-    destination: "日复一日的成长",
-    assigned: "投入奔忙的时间",
-    title: "投入你与世界的连接。",
-    narration: [
-      "清晨，又有人赶上了第一班车。",
-      "出发，抵达。明天又是一天。",
-      "一行一行，写下了生活。",
-    ],
-  },
-  {
-    en: "THE LIGHT BETWEEN THINGS",
-    name: "平凡的小事，也有自己的星光。",
-    question: "三餐、家务与生活小事，每天多久？",
-    sub: "一顿饭，一次整理，一段等待。只计算还没被其他回答包含的时间。",
-    color: "#bd9cd8",
-    origin: "一件件小事",
-    destination: "完整的生活",
-    assigned: "织入日常的时间",
-    title: "织成生活细小的纹理。",
-    narration: [
-      "窗外下起雨，屋里有人等你。",
-      "一顿饭、一次等待，都在汇成岁月",
-      "有些普通的日子，后来很想念。",
-    ],
-  },
-  {
-    en: "THE EDGE OF YOUR ATTENTION",
-    name: "越过信息的视界，目光回到自己。",
-    question: "每天，有多少时间悄悄滑过屏幕？",
-    sub: "只算那些无意识的滑动。不是评判，只是看看注意力去了哪里。",
-    color: "#d18caa",
-    origin: "信息的引力",
-    destination: "属于自己的宇宙",
-    assigned: "流向信息的时间",
-    title: "曾流向信息的远方。",
-    narration: [
-      "手指划过屏幕，一秒，又一秒。",
-      "让无意识流走的时间，显露它的形状",
-      "抬起头，星光已经走了很多年。",
-    ],
-  },
-];
+// Narrative copy lives in the locale tables; the geometry of the journey does not.
+const worlds = () => table("worlds");
 
 /** A transaction-based narrative: draft -> departure -> flight -> arrival -> next question. */
 export class Expedition {
@@ -108,7 +29,7 @@ export class Expedition {
     this.narrativePaused = false;
     this.savedFlight = null;
 
-    $("voyage-stations").innerHTML = WORLDS.map(
+    $("voyage-stations").innerHTML = worlds().map(
       (w, i) => `<i data-station="${i}" title="${w.name}"></i>`,
     ).join("");
     $("voyage-exit").addEventListener("click", () => this.exit());
@@ -148,11 +69,11 @@ export class Expedition {
   syncAudio() {
     const on = $("sound-toggle").getAttribute("aria-pressed") === "true";
 
-    $("voyage-sound").textContent = on ? "配乐开启" : "开启配乐";
+    $("voyage-sound").textContent = t(on ? "voyage.audioOn" : "voyage.audioOff");
     $("voyage-sound").setAttribute("aria-pressed", String(on));
     $("voyage-sound").setAttribute(
       "aria-label",
-      on ? "关闭旅行配乐" : "开启旅行配乐",
+      t(on ? "voyage.audioOnLabel" : "voyage.audioOffLabel"),
     );
   }
   activate() {
@@ -225,13 +146,26 @@ export class Expedition {
     this.state.sceneWeeks = this.pool();
     this.universe.sync();
     this.universe.setAnswerCharge(0);
-    const w = WORLDS[this.current];
+    const w = worlds()[this.current];
     document.documentElement.style.setProperty("--voyage-color", w.color);
-    $("voyage-eyebrow").textContent = `0${this.current + 1}   /   ${w.en}`;
+    this.renderQuestion(w);
+    $("voyage-validation").textContent = "";
+    $("voyage-back").hidden = this.current === 0;
+    this.instrument.mount(this.current);
+    this.updateProgress();
+    this.setPhase("question");
+    $("voyage-question").focus({ preventScroll: true });
+  }
+  // Pure copy render: safe to replay when the language changes.
+  renderQuestion(w) {
+    $("voyage-eyebrow").textContent = t("voyage.questionEyebrow", {
+      n: this.current + 1,
+      en: w.en,
+    });
     const question = $("voyage-question");
     question.textContent = w.question;
-    if (this.current >= 2) {
-      const split = w.question.indexOf("，") + 1;
+    if (this.current >= 2 && w.split) {
+      const split = w.split;
       const clause = document.createElement("span");
       clause.className = "second-clause";
       clause.textContent = w.question.slice(split);
@@ -240,15 +174,11 @@ export class Expedition {
     $("voyage-question-sub").textContent = w.sub;
     $("question-world-en").textContent = w.en;
     $("question-world-name").textContent = w.name;
-    $("station-coordinate").textContent =
-      `坐标 0${this.current + 1} / ${this.chapters[this.current].name}`;
-    $("voyage-validation").textContent = "";
-    $("voyage-back").hidden = this.current === 0;
-    this.instrument.mount(this.current);
-    this.updateProgress();
-    this.setPhase("question");
-    $("voyage-question").focus({ preventScroll: true });
-    $("voyage-status").textContent = "拨动时间，按回车启程";
+    $("station-coordinate").textContent = t("voyage.stationCoordinate", {
+      n: this.current + 1,
+      name: this.chapters[this.current].name,
+    });
+    $("voyage-status").textContent = t("voyage.questionStatus");
   }
   available() {
     return Math.max(
@@ -271,8 +201,7 @@ export class Expedition {
       life > 100 ||
       age >= life
     ) {
-      $("voyage-validation").textContent =
-        "请填写 1–99 岁的年龄，以及比年龄更远、且不超过 100 年的人生跨度。";
+      $("voyage-validation").textContent = t("voyage.submitOriginValidation");
       return;
     }
     this.preferred.age = age;
@@ -298,8 +227,9 @@ export class Expedition {
         value > max ||
         value % 0.5 !== 0
       ) {
-        $("voyage-validation").textContent =
-          `请输入 0–${max} 之间、以半小时为单位的时间。一天只计入不重叠的 24 小时。`;
+        $("voyage-validation").textContent = t("voyage.submitHoursValidation", {
+          max,
+        });
         return;
       }
       before = this.pool();
@@ -311,7 +241,7 @@ export class Expedition {
     for (let i = 0; i <= this.current; i++) this.costs[i] = d.values[i];
     const after = d.values[5];
     this.transaction = { beforeState, beforeCosts };
-    const w = WORLDS[this.current],
+    const w = worlds()[this.current],
       year = new Date().getFullYear();
     this.startFlight({
       index: this.current,
@@ -328,6 +258,7 @@ export class Expedition {
       assigned: w.assigned,
       narration: w.narration,
       title: w.title,
+      copyKey: "world",
       reverse: false,
     });
   }
@@ -351,17 +282,7 @@ export class Expedition {
     this.syncPause();
 
     this.setPhase("departure");
-    document.documentElement.style.setProperty("--voyage-color", data.color);
-    $("flight-origin").textContent = data.origin;
-    $("flight-destination").textContent = data.destination;
-    $("assigned-label").textContent = data.assigned;
-    $("pool-label").textContent = data.reverse
-      ? "归还给你的可能"
-      : "尚未安排的生命";
-    $("station-coordinate").textContent =
-      `航行 0${data.index + 1} / ${data.reverse ? "时光回溯" : "时空迁跃"}`;
-    $("voyage-status").textContent =
-      `星门已开启 · ${fmt(data.count)} 周正在${data.reverse ? "重新归还" : "流向"}${data.reverse ? "给你" : data.destination}`;
+    this.renderFlightCopy(data);
     this.renderFlight(0);
     this.universe.sync();
     const reduced = this.reducedMotion();
@@ -395,12 +316,71 @@ export class Expedition {
     };
     requestAnimationFrame(tick);
   }
+  renderFlightCopy(data) {
+    document.documentElement.style.setProperty("--voyage-color", data.color);
+    $("flight-origin").textContent = data.origin;
+    $("flight-destination").textContent = data.destination;
+    $("assigned-label").textContent = data.assigned;
+    $("pool-label").textContent = t(
+      data.reverse ? "voyage.poolLabelReverse" : "voyage.poolLabel",
+    );
+    $("station-coordinate").textContent = t("voyage.stationFlight", {
+      n: data.index + 1,
+      kind: t(data.reverse ? "voyage.rewind" : "voyage.leap"),
+    });
+    $("voyage-status").textContent = data.reverse
+      ? t("voyage.gateOpenReverse", { weeks: fmt(data.count) })
+      : t("voyage.gateOpen", {
+          weeks: fmt(data.count),
+          dest: data.destination,
+        });
+  }
+  // Refresh the copy fields of an in-flight/arrived transaction, keeping all numbers.
+  relocalizeFlight() {
+    const d = this.savedFlight;
+    if (!d) return;
+    if (d.copyKey === "world") {
+      const w = worlds()[d.index];
+      Object.assign(d, {
+        origin: w.origin,
+        destination: w.destination,
+        assigned: w.assigned,
+        title: w.title,
+        narration: w.narration,
+      });
+    } else if (d.copyKey === "rewind") {
+      Object.assign(d, {
+        origin: t("voyage.rewindOrigin"),
+        destination: t("voyage.rewindDestination"),
+        assigned: t("voyage.rewindAssigned"),
+        narration: [
+          t("voyage.rewindNarration.0"),
+          t("voyage.rewindNarration.1"),
+          t("voyage.rewindNarration.2"),
+        ],
+        title: t("voyage.rewindTitle"),
+      });
+    } else {
+      Object.assign(d, {
+        origin: t("voyage.reclaimOrigin"),
+        destination: t("voyage.reclaimDestination"),
+        assigned: t("voyage.reclaimAssigned"),
+        narration: [
+          t("voyage.reclaimNarration.0"),
+          t("voyage.reclaimNarration.1", { hours: d.hours }),
+          t("voyage.reclaimNarration.2"),
+        ],
+        title: t("voyage.reclaimTitle"),
+      });
+    }
+  }
   setPhaseIfNeeded(phase) {
     if (this.phase !== phase) this.setPhase(phase);
   }
   renderFlight(p) {
     const d = this.savedFlight;
     if (!d) return;
+    this.lastFlightP = p;
     const { run, flight, amount } = travelClock(p);
     const running = !this.reducedMotion() && run < 0.9;
     const memory = run < 0.237 ? 0 : run < 0.452 ? 1 : 2;
@@ -442,13 +422,13 @@ export class Expedition {
       String(Math.round(p * 100)),
     );
     const caption = running
-      ? recollections[d.source][d.reverse ? 2 - memory : memory]
+      ? recollections()[d.source][d.reverse ? 2 - memory : memory]
       : d.narration[flight < 0.298 ? 0 : flight < 0.701 ? 1 : 2];
     if ($("flight-narration").textContent !== caption)
       $("flight-narration").textContent = caption;
-    $("flight-year-caption").textContent = d.reverse
-      ? "TIME CAN BE RECONSIDERED"
-      : "EACH LIGHT IS A WEEK OF YOUR LIFE";
+    $("flight-year-caption").textContent = t(
+      d.reverse ? "voyage.yearCaptionReverse" : "voyage.yearCaption",
+    );
   }
   finishFlight() {
     if (!["departure", "flight"].includes(this.phase)) return;
@@ -461,38 +441,7 @@ export class Expedition {
     score.endFlight();
     this.transaction = null;
     this.setPhase("arrival");
-    const d = this.savedFlight;
-    $("arrival-number").textContent = fmt(d.count);
-    $("arrival-title").textContent =
-      d.count === 0 ? "在这次设定里，没有单独划出的时间。" : d.title;
-    $("arrival-eyebrow").textContent = this.reclaiming
-      ? "RECLAIMED / 注意力回到你手中"
-      : d.reverse
-        ? "RETURN / 时间重新展开"
-        : `0${d.index + 1}   /   ${d.assigned}`;
-    $("arrival-description").textContent = this.reclaiming
-      ? `每天少刷 ${d.hours} 小时，自由时间从 ${fmt(d.before)} 周，增加到 ${fmt(d.after)} 周。`
-      : d.reverse
-        ? "这些时间重新交还给你。你可以在下一次回答里，选择另一种节奏。"
-        : `${d.index === 0 ? "从此刻出发" : "沿着你设定的节奏"}，还有 ${fmt(d.after)} 周，${d.index === 4 ? "可以留给热爱、陪伴，或什么也不做。" : "尚未被安排。我们继续往前。"}`;
-    $("arrival-allocation").innerHTML = this.categories
-      .map((cat, i) => {
-        const val =
-            i === 5
-              ? this.pool()
-              : this.costs[i] === null
-                ? 0
-                : this.distribution().values[i],
-          visible = i === 5 || this.costs[i] !== null;
-        if (!visible || !val) return "";
-        return `<span style="flex:${val};background:${cat.color}" title="${cat.name} ${fmt(val)} 周"></span>`;
-      })
-      .join("");
-    $("continue-voyage").innerHTML =
-      `${this.reclaiming ? "回到我的星图" : d.reverse ? "重新回答" : d.index === 4 ? "抵达我的时间宇宙" : "前往" + this.chapters[d.index + 1].name} <span>→</span>`;
-    $("voyage-status").textContent =
-      `已抵达 · ${fmt(d.count)} 周已呈现，${fmt(d.after)} 周等待下一次选择`;
-    this.updateProgress();
+    this.renderArrivalCopy();
     $("arrival-title").focus({ preventScroll: true });
     this.arrivalElapsed = 0;
     this.lastTick = performance.now();
@@ -510,8 +459,8 @@ export class Expedition {
         Math.ceil((this.timings.arrival - this.arrivalElapsed) / 1000),
       );
       $("arrival-autoplay").textContent = this.narrativePaused
-        ? "时间已暂停，慢慢感受。"
-        : `${remain} 秒后继续 · 也可以暂停，在这里多停留一会儿`;
+        ? t("voyage.arrivalPaused")
+        : t("voyage.arrivalCountdown", { seconds: remain });
       if (this.arrivalElapsed >= this.timings.arrival) {
         this.leaveArrival();
         return;
@@ -519,6 +468,68 @@ export class Expedition {
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+  }
+  renderArrivalCopy() {
+    const d = this.savedFlight;
+    if (!d) return;
+    $("arrival-number").textContent = fmt(d.count);
+    $("arrival-title").textContent =
+      d.count === 0 ? t("voyage.zeroTitle") : d.title;
+    $("arrival-eyebrow").textContent = this.reclaiming
+      ? t("voyage.arrivalReclaimed")
+      : d.reverse
+        ? t("voyage.arrivalReturn")
+        : t("voyage.arrivalEyebrow", {
+            n: d.index + 1,
+            assigned: d.assigned,
+          });
+    $("arrival-description").textContent = this.reclaiming
+      ? t("voyage.arrivalReclaimDesc", {
+          hours: d.hours,
+          before: fmt(d.before),
+          after: fmt(d.after),
+        })
+      : d.reverse
+        ? t("voyage.arrivalReverseDesc")
+        : t("voyage.arrivalDesc", {
+            start: t(
+              d.index === 0
+                ? "voyage.arrivalStartFirst"
+                : "voyage.arrivalStartNext",
+            ),
+            weeks: fmt(d.after),
+            ending: t(
+              d.index === 4
+                ? "voyage.arrivalEndLast"
+                : "voyage.arrivalEndNext",
+            ),
+          });
+    $("arrival-allocation").innerHTML = this.categories
+      .map((cat, i) => {
+        const val =
+            i === 5
+              ? this.pool()
+              : this.costs[i] === null
+                ? 0
+                : this.distribution().values[i],
+          visible = i === 5 || this.costs[i] !== null;
+        if (!visible || !val) return "";
+        return `<span style="flex:${val};background:${cat.color}" title="${t("voyage.allocationTitle", { name: cat.name, weeks: fmt(val) })}"></span>`;
+      })
+      .join("");
+    const label = this.reclaiming
+      ? t("voyage.continueReclaim")
+      : d.reverse
+        ? t("voyage.continueReverse")
+        : d.index === 4
+          ? t("voyage.continueFinish")
+          : t("voyage.continueTo") + this.chapters[d.index + 1].name;
+    $("continue-voyage").innerHTML = `${label} <span>→</span>`;
+    $("voyage-status").textContent = t("voyage.arrivalStatus", {
+      count: fmt(d.count),
+      after: fmt(d.after),
+    });
+    this.updateProgress();
   }
   leaveArrival() {
     if (this.phase !== "arrival") return;
@@ -555,18 +566,19 @@ export class Expedition {
       after,
       count: after - before,
       total: this.state.life * 52,
-      color: WORLDS[target].color,
+      color: worlds()[target].color,
       fromYear: year + this.state.life - this.state.age,
       toYear: year,
-      origin: "已经写下的回答",
-      destination: "另一种可能",
-      assigned: "重新归还的时间",
+      origin: t("voyage.rewindOrigin"),
+      destination: t("voyage.rewindDestination"),
+      assigned: t("voyage.rewindAssigned"),
       narration: [
-        "沿着时间的光痕回望",
-        "让已经安排的时间，重新聚拢",
-        "重新选择，也是一种前行",
+        t("voyage.rewindNarration.0"),
+        t("voyage.rewindNarration.1"),
+        t("voyage.rewindNarration.2"),
       ],
-      title: "重新交还给你。",
+      title: t("voyage.rewindTitle"),
+      copyKey: "rewind",
       reverse: true,
     });
   }
@@ -598,15 +610,16 @@ export class Expedition {
       color: "#e6b582",
       fromYear: year,
       toYear: year + this.state.life - this.state.age,
-      origin: "信息引力的深处",
-      destination: "你自己的星光",
-      assigned: "重新找回的自由",
+      origin: t("voyage.reclaimOrigin"),
+      destination: t("voyage.reclaimDestination"),
+      assigned: t("voyage.reclaimAssigned"),
       narration: [
-        "从信息的引力里，带回一点注意力",
-        `每天 ${hours} 小时，在未来慢慢累积`,
-        "这些星光，正重新回到你身边",
+        t("voyage.reclaimNarration.0"),
+        t("voyage.reclaimNarration.1", { hours }),
+        t("voyage.reclaimNarration.2"),
       ],
-      title: "再次回到你的手中。",
+      title: t("voyage.reclaimTitle"),
+      copyKey: "reclaim",
       reverse: true,
     });
   }
@@ -615,8 +628,9 @@ export class Expedition {
       el.classList.toggle("visited", this.costs[i] !== null);
       el.classList.toggle("current", i === this.current);
     });
-    $("voyage-distance").textContent =
-      `${this.costs.filter((c) => c !== null).length} / 5 次穿越`;
+    $("voyage-distance").textContent = t("voyage.distance", {
+      n: this.costs.filter((c) => c !== null).length,
+    });
   }
   togglePause() {
     this.narrativePaused = !this.narrativePaused;
@@ -626,9 +640,9 @@ export class Expedition {
     this.syncPause();
   }
   syncPause() {
-    $("voyage-pause").textContent = this.narrativePaused
-      ? "继续航行"
-      : "暂停航行";
+    $("voyage-pause").textContent = t(
+      this.narrativePaused ? "voyage.resumeVoyage" : "voyage.pauseVoyage",
+    );
     $("voyage-pause").setAttribute(
       "aria-pressed",
       String(this.narrativePaused),
@@ -666,12 +680,34 @@ export class Expedition {
     if (result) this.onFinish();
     else {
       this.onHome();
-      $("play-text").textContent = "继续旅程";
+      $("play-text").textContent = t("app.continueJourney");
     }
   }
   finish() {
     this.resumeStep = 0;
     this.deactivate();
     this.onFinish();
+  }
+  // Language switch: re-render visible copy only. No state, timer or token changes.
+  localize() {
+    $("voyage-stations").innerHTML = worlds()
+      .map((w, i) => `<i data-station="${i}" title="${w.name}"></i>`)
+      .join("");
+    this.updateProgress();
+    this.syncAudio();
+    this.syncPause();
+    this.instrument.localize();
+    if (!this.active) return;
+    if (this.phase === "question") {
+      this.renderQuestion(worlds()[this.current]);
+    } else if (["departure", "flight"].includes(this.phase)) {
+      this.relocalizeFlight();
+      this.renderFlightCopy(this.savedFlight);
+      this.renderFlight(this.lastFlightP ?? 0);
+    } else if (this.phase === "arrival") {
+      this.relocalizeFlight();
+      this.renderArrivalCopy();
+      this.renderFlight(1);
+    }
   }
 }
